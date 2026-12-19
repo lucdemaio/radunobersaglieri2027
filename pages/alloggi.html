@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="it">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="Hotel e strutture ricettive che hanno inviato proposte per il 74° Raduno Nazionale Bersaglieri a Vigevano, dal 20 al 23 maggio 2027." />
+        <title>Alloggi - Raduno Nazionale Bersaglieri 2027</title>
+        <link rel="stylesheet" href="../css/styles.css" />
+        <script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+        <script src="https://files.bpcontent.cloud/2026/05/23/15/20260523153005-SQ76N0O8.js" defer></script>
+        <style>
+            .lodging-intro {
+                max-width: 820px;
+                margin: 0 auto;
+                color: var(--text-light);
+                font-size: 1.05rem;
+                text-align: center;
+            }
+
+            .lodging-notice {
+                max-width: 1100px;
+                margin: 2rem auto 0;
+                padding: 1rem 1.25rem;
+                border-left: 4px solid var(--primary-color);
+                background: #fff;
+                color: var(--text-color);
+            }
+
+            .lodging-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+                gap: 1.25rem;
+                margin-top: 2.5rem;
+                align-items: stretch;
+            }
+
+            .lodging-card {
+                display: flex;
+                flex-direction: column;
+                min-width: 0;
+                overflow: hidden;
+                background: var(--white);
+                border: 1px solid #e4e8e5;
+                border-top: 4px solid var(--primary-color);
+                box-shadow: 0 8px 24px rgba(26, 48, 36, 0.08);
+            }
+
+            .lodging-card-header {
+                padding: 1.4rem 1.4rem 1rem;
+                background: linear-gradient(120deg, #f4f7f4, #fff 75%);
+            }
+
+            .lodging-location {
+                margin-bottom: 0.45rem;
+                color: #52705e;
+                font-size: 0.82rem;
+                font-weight: 700;
+                text-transform: uppercase;
+            }
+
+            .lodging-card h3 {
+                margin: 0;
+                color: #203b2b;
+                font-size: 1.35rem;
+                line-height: 1.25;
+            }
+
+            .lodging-card-body {
+                display: flex;
+                flex: 1;
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1.25rem 1.4rem 1.4rem;
+            }
+
+            .lodging-card-body p {
+                margin: 0;
+            }
+
+            .lodging-prices {
+                display: grid;
+                gap: 0;
+                margin: 0;
+                border-top: 1px solid #e9ece9;
+            }
+
+            .lodging-price-row {
+                display: flex;
+                justify-content: space-between;
+                gap: 1rem;
+                padding: 0.65rem 0;
+                border-bottom: 1px solid #e9ece9;
+            }
+
+            .lodging-price-row dt {
+                color: var(--text-light);
+            }
+
+            .lodging-price-row dd {
+                margin: 0;
+                color: #203b2b;
+                font-weight: 700;
+                text-align: right;
+                white-space: nowrap;
+            }
+
+            .lodging-detail-title {
+                color: #203b2b;
+                font-size: 0.95rem;
+                font-weight: 700;
+            }
+
+            .lodging-details {
+                padding-left: 1.15rem;
+                color: var(--text-light);
+            }
+
+            .lodging-details li + li {
+                margin-top: 0.35rem;
+            }
+
+            .lodging-links {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.7rem 1rem;
+                margin-top: auto;
+                padding-top: 0.25rem;
+            }
+
+            .lodging-links a {
+                color: #17643a;
+                font-weight: 700;
+                text-underline-offset: 3px;
+            }
+
+            .lodging-sources {
+                margin-top: 2.5rem;
+                padding-top: 1rem;
+                border-top: 1px solid #dfe5e0;
+                color: var(--text-light);
+                font-size: 0.9rem;
+            }
+
+            @media (max-width: 600px) {
+                .lodging-card-header,
+                .lodging-card-body {
+                    padding-right: 1rem;
+                    padding-left: 1rem;
+                }
+
+                .lodging-price-row {
+                    gap: 0.5rem;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="../index.html" class="nav-logo" aria-label="Raduno Bersaglieri 2027 - Home">
+                    <img src="../logo/Logo ANB Ufficiale.png" alt="Raduno Nazionale Bersaglieri 2027" />
+                </a>
+                <button class="mobile-menu-toggle" id="mobileMenuBtn" aria-label="Apri il menu" aria-expanded="false">☰</button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="../personalita.html">Personalità</a></li>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="about.html">Chi Siamo</a></li>
+                    <li><a href="program.html">Programma</a></li>
+                    <li><a href="alloggi.html" aria-current="page">Alloggi</a></li>
+                    <li><a href="raduni-storici.html">Raduni Storici</a></li>
+                    <li><a href="fanfare.html">Fanfare</a></li>
+                    <li><a href="gallery.php">Galleria</a></li>
+                    <li><a href="itinerari.html">Itinerari e punti di interesse</a></li>
+                    <li><a href="rassegnastampa.html">Rassegna Stampa</a></li>
+                    <li><a href="comitato-organizzatore.html">Comitato organizzatore</a></li>
+                    <li><a href="contact.html">Contatti</a></li>
+                    <li>
+                        <a href="../app radunobersaglieri2027.apk" class="app-logo-link" data-app-logo="../logo/logo mauro trasparente.png" aria-label="Scarica l'app ufficiale del Raduno Bersaglieri 2027">
+                            <img src="../logo/logo mauro trasparente.png" alt="App Raduno Bersaglieri 2027" />
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.facebook.com/profile.php?id=61591016851486" target="_blank" rel="noopener noreferrer" class="facebook-link" aria-label="Seguici su Facebook">
+                            <svg class="facebook-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.instagram.com/vigevano2027/" target="_blank" rel="noopener noreferrer" class="instagram-link" aria-label="Seguici su Instagram">
+                            <svg class="instagram-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                            </svg>
+                        </a>
+                    </li>
+                </ul>
+                <a href="https://www.assobersaglieri.it" class="nav-logo nav-logo-right" target="_blank" rel="noopener noreferrer" aria-label="Associazione Nazionale Bersaglieri">
+                    <img src="../logo/Logo ANB Ufficiale.png" alt="Logo ANB" />
+                </a>
+            </div>
+        </nav>
+
+        <section class="hero" style="margin-top: 60px; min-height: 42vh">
+            <div class="particles"></div>
+            <div class="hero-content" style="grid-template-columns: 1fr">
+                <div class="hero-text" style="text-align: center">
+                    <h1 class="hero-title">Dove soggiornare</h1>
+                    <p class="hero-subtitle">Proposte di alloggio per il 74° Raduno Nazionale Bersaglieri</p>
+                    <p>20-23 maggio 2027 · Vigevano</p>
+                </div>
+            </div>
+        </section>
+
+        <main class="about">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Le strutture aderenti</h2>
+                    <div class="divider"></div>
+                </div>
+                <p class="lodging-intro">Qui trovi le condizioni comunicate dalle strutture che hanno risposto alla richiesta per il Raduno. Le tariffe sono quelle ricevute e vanno confermate direttamente con l'hotel prima di prenotare.</p>
+                <p class="lodging-notice"><strong>Da sapere:</strong> le strutture elencate si trovano a Milano e nell'hinterland, non a Vigevano. Verifica per tempo il tragitto e l'organizzazione degli spostamenti. Le proposte non equivalgono a prenotazioni confermate.</p>
+
+                <div class="lodging-grid">
+                    <article class="lodging-card">
+                        <div class="lodging-card-header">
+                            <p class="lodging-location">Milano · NoLo</p>
+                            <h3>Crowne Plaza &amp; Staybridge Suites Milan NoLo</h3>
+                        </div>
+                        <div class="lodging-card-body">
+                            <p>Proposta per il soggiorno dal <strong>20 al 23 maggio 2027</strong>, con 30 camere indicate complessivamente nell'offerta.</p>
+                            <dl class="lodging-prices">
+                                <div class="lodging-price-row"><dt>Camera DUS</dt><dd>€ 250 a notte</dd></div>
+                                <div class="lodging-price-row"><dt>Camera doppia o matrimoniale</dt><dd>€ 270 a notte</dd></div>
+                            </dl>
+                            <ul class="lodging-details">
+                                <li>Prezzi per camera, per notte, con IVA e colazione incluse.</li>
+                                <li>Tassa di soggiorno esclusa: € 10 per persona al giorno.</li>
+                                <li>La proposta non specifica la ripartizione delle 30 camere fra i due marchi: da concordare con la struttura.</li>
+                            </ul>
+                            <p>Gli hotel condividono l'indirizzo in Via Stamira d'Ancona 27. I siti ufficiali descrivono servizi e camere in corso di apertura dopo ristrutturazione; verificare che l'apertura e i servizi siano confermati per le date del soggiorno.</p>
+                            <div class="lodging-links">
+                                <a href="https://www.ihg.com/crowneplaza/hotels/us/en/milan/milln/hoteldetail" target="_blank" rel="noopener noreferrer">Crowne Plaza · sito ufficiale</a>
+                                <a href="https://www.ihg.com/staybridge/hotels/us/en/milan/milnl/hoteldetail" target="_blank" rel="noopener noreferrer">Staybridge Suites · sito ufficiale</a>
+                                <a href="https://maps.google.com/?q=Via+Stamira+d%27Ancona+27+Milano" target="_blank" rel="noopener noreferrer">Mappa</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="lodging-card">
+                        <div class="lodging-card-header">
+                            <p class="lodging-location">Milano · Certosa</p>
+                            <h3>Best Western Plus The Hub Hotel</h3>
+                        </div>
+                        <div class="lodging-card-body">
+                            <p>Offerta dal <strong>20 maggio 2027 per 3 notti</strong>; soggiorno minimo di 3 notti. Disponibili 15 camere ROH (tipologia assegnata secondo disponibilità).</p>
+                            <dl class="lodging-prices">
+                                <div class="lodging-price-row"><dt>Singola occupazione</dt><dd>€ 179 a notte</dd></div>
+                                <div class="lodging-price-row"><dt>Doppia occupazione</dt><dd>€ 209 a notte</dd></div>
+                            </dl>
+                            <ul class="lodging-details">
+                                <li>Tariffe per camera, per notte, con IVA e colazione a buffet.</li>
+                                <li>Wi-Fi, palestra e piscina al 14° piano inclusi.</li>
+                                <li>Tassa di soggiorno: € 10 per persona a notte; garage: € 10 per auto a notte. Spa a pagamento.</li>
+                                <li>Navetta gratuita da 8 posti, su prenotazione e disponibilità, verso M1 Molino Dorino / Fiera Rho Porta Sud, dalle 7:00 alle 22:00 ogni ora.</li>
+                                <li>Pagamento e condizioni di cancellazione da comunicare in seguito. Variazioni del soggiorno possono comportare una revisione della tariffa.</li>
+                            </ul>
+                            <p>L'hotel indica sul proprio sito piscina, palestra e navetta verso le aree fieristiche; si trova nel quartiere Milano Certosa.</p>
+                            <div class="lodging-links">
+                                <a href="https://www.thehubhotel.com/" target="_blank" rel="noopener noreferrer">Sito ufficiale</a>
+                                <a href="https://maps.google.com/?q=Via+Privata+Polonia+10+Milano" target="_blank" rel="noopener noreferrer">Mappa</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="lodging-card">
+                        <div class="lodging-card-header">
+                            <p class="lodging-location">Peschiera Borromeo · Milano</p>
+                            <h3>Hotel Montini</h3>
+                        </div>
+                        <div class="lodging-card-body">
+                            <p>La struttura ha comunicato tariffe dedicate al Raduno; date, numero di camere e disponibilità per il 20-23 maggio 2027 sono da verificare direttamente.</p>
+                            <dl class="lodging-prices">
+                                <div class="lodging-price-row"><dt>Camera singola</dt><dd>€ 99 a notte</dd></div>
+                                <div class="lodging-price-row"><dt>Camera DUS</dt><dd>€ 110 a notte</dd></div>
+                                <div class="lodging-price-row"><dt>Camera doppia/matrimoniale</dt><dd>€ 119 a notte</dd></div>
+                            </dl>
+                            <ul class="lodging-details">
+                                <li>Colazione, Wi-Fi e parcheggio inclusi.</li>
+                                <li>Tassa di soggiorno indicata dal Comune: € 2 per persona a notte.</li>
+                                <li>Indirizzo: Via G. di Vittorio 39, 20068 Peschiera Borromeo.</li>
+                            </ul>
+                            <p>Hotel 3 stelle con 65 camere, a circa 3 km dall'aeroporto di Linate. Il sito ufficiale segnala anche un servizio navetta; condizioni e disponibilità vanno richieste all'hotel.</p>
+                            <div class="lodging-links">
+                                <a href="https://www.hotelmontini.com/" target="_blank" rel="noopener noreferrer">Sito ufficiale</a>
+                                <a href="https://maps.app.goo.gl/CF155npub6r57PsEA" target="_blank" rel="noopener noreferrer">Mappa e indicazioni</a>
+                                <a href="tel:+39025475031">+39 02 5475031</a>
+                                <a href="mailto:hotelmontini@hotelmontini.com">Email</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="lodging-card">
+                        <div class="lodging-card-header">
+                            <p class="lodging-location">Solbiate Olona · Varese</p>
+                            <h3>DoubleTree by Hilton Milan Malpensa Solbiate Olona</h3>
+                        </div>
+                        <div class="lodging-card-body">
+                            <p>Offerta per <strong>20 camere al giorno</strong>, dal 20 al 23 maggio 2027.</p>
+                            <dl class="lodging-prices">
+                                <div class="lodging-price-row"><dt>Singola occupazione</dt><dd>€ 159 a notte</dd></div>
+                                <div class="lodging-price-row"><dt>Doppia occupazione</dt><dd>€ 189 a notte</dd></div>
+                            </dl>
+                            <ul class="lodging-details">
+                                <li>Prezzi per camera, con colazione, servizio, IVA al 10%, palestra, Wi-Fi e parcheggio esterno gratuito.</li>
+                                <li>City tax non applicata secondo l'offerta ricevuta.</li>
+                                <li>Supplemento mezza pensione: € 35 a persona per cena (menu del giorno, 2 portate e acqua).</li>
+                                <li>Pagamento al check-out; prenotazione individuale garantita da carta di credito. Cancellazione senza penale fino a 14 giorni prima; successivamente penale del 50%. No-show: addebito del 100%.</li>
+                                <li>La proposta prevedeva un contingente opzionabile fino al 15 dicembre 2026, con rilascio delle camere invendute a quella data; l'offerta ricevuta era valida fino al 30 ottobre 2026.</li>
+                            </ul>
+                            <p>Indirizzo: Via per Busto Arsizio 7, 21058 Solbiate Olona (VA).</p>
+                            <div class="lodging-links">
+                                <a href="https://www.hilton.com/it/hotels/mxpsodi-doubletree-milan-malpensa-solbiate-olona/" target="_blank" rel="noopener noreferrer">Sito ufficiale</a>
+                                <a href="mailto:mxpso_dt_hotel@hilton.com">Contatta l'hotel</a>
+                                <a href="https://maps.google.com/?q=DoubleTree+by+Hilton+Milan+Malpensa+Solbiate+Olona" target="_blank" rel="noopener noreferrer">Mappa</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="lodging-card">
+                        <div class="lodging-card-header">
+                            <p class="lodging-location">Lainate · Milano</p>
+                            <h3>ibis Milano Fiera</h3>
+                        </div>
+                        <div class="lodging-card-body">
+                            <p>Proposta per il Raduno con 30 camere, doppie uso singola o matrimoniali. Le date e la disponibilità effettiva vanno confermate in fase di prenotazione.</p>
+                            <dl class="lodging-prices">
+                                <div class="lodging-price-row"><dt>Camera singola</dt><dd>€ 105 a notte</dd></div>
+                                <div class="lodging-price-row"><dt>Camera matrimoniale</dt><dd>€ 127 a notte</dd></div>
+                            </dl>
+                            <ul class="lodging-details">
+                                <li>Colazione inclusa.</li>
+                                <li>Tassa di soggiorno: € 4 per adulto a notte.</li>
+                                <li>Indirizzo: Via Pirelli 4, 20045 Lainate (MI).</li>
+                            </ul>
+                            <div class="lodging-links">
+                                <a href="https://all.accor.com/hotel/9379/index.it.shtml" target="_blank" rel="noopener noreferrer">Sito ufficiale Accor</a>
+                                <a href="mailto:H9379-re@accor.com">Email prenotazioni</a>
+                                <a href="tel:+390293757511">+39 02 93757511</a>
+                                <a href="https://maps.google.com/?q=ibis+Milano+Fiera+Via+Pirelli+4+Lainate" target="_blank" rel="noopener noreferrer">Mappa</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="lodging-card">
+                        <div class="lodging-card-header">
+                            <p class="lodging-location">Milano · Stazione Centrale</p>
+                            <h3>Hotel Berna</h3>
+                        </div>
+                        <div class="lodging-card-body">
+                            <p>L'hotel offre uno sconto del <strong>15%</strong> sulle tariffe pubblicate sul proprio sito, per tutte le tipologie di camera disponibili.</p>
+                            <p>Per ottenere lo sconto, inserire il codice <strong>SCONTOMYGUEST</strong> nel campo “codice sconto” durante la ricerca sul sito dell'hotel.</p>
+                            <ul class="lodging-details">
+                                <li>L'importo finale dipende dalla camera e dalla tariffa disponibile sul sito al momento della prenotazione.</li>
+                                <li>Numero di camere e disponibilità per le date del Raduno non indicati nella proposta: verificare direttamente con la struttura.</li>
+                                <li>Indirizzo: Via Napo Torriani 18, 20124 Milano.</li>
+                            </ul>
+                            <div class="lodging-links">
+                                <a href="https://uvethotels.com/hotelberna/?noLangRedirect=true&amp;gad_source=1&amp;gad_campaignid=13985485864&amp;gbraid=0AAAABCWEgTAssGZDoqNkrBVQnl156ldj6&amp;gclid=CjwKCAjw56zWBhB0EiwAdPOQOWV8dTzAHe6HU-_8sjVxbpjRtxYjfMPyOJ_DXCbmdQQq04YFpJn9aRoCwhMQAvD_BwE" target="_blank" rel="noopener noreferrer">Sito ufficiale e prenotazioni</a>
+                                <a href="mailto:ufficiodirezione@hotelberna.com">Email</a>
+                                <a href="tel:+393455810361">+39 345 5810361</a>
+                                <a href="https://maps.google.com/?q=Hotel+Berna+Via+Napo+Torriani+18+Milano" target="_blank" rel="noopener noreferrer">Mappa</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="lodging-card">
+                        <div class="lodging-card-header">
+                            <p class="lodging-location">Milano · Navigli e Città Studi</p>
+                            <h3>21 House of Stories</h3>
+                        </div>
+                        <div class="lodging-card-body">
+                            <p>Sconto del <strong>15%</strong> sulla miglior proposta pubblica flessibile, valido per entrambe le strutture.</p>
+                            <p>In fase di prenotazione, inserire il codice <strong>21bersaglieri</strong> nel campo “inserisci un codice”.</p>
+                            <ul class="lodging-details">
+                                <li>Soggiorni validi dal 19 al 24 maggio 2027.</li>
+                                <li>Codice attivo fino a metà aprile 2027.</li>
+                                <li>Cancellazione gratuita fino a 30 giorni prima; successivamente la prenotazione non è rimborsabile.</li>
+                            </ul>
+                            <div class="lodging-links">
+                                <a href="https://21houseofstories.com/milano-navigli/" target="_blank" rel="noopener noreferrer">Navigli · sito ufficiale</a>
+                                <a href="https://21houseofstories.com/milano-citta-studi/" target="_blank" rel="noopener noreferrer">Città Studi · sito ufficiale</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="lodging-card">
+                        <div class="lodging-card-header">
+                            <p class="lodging-location">Milano · Brera</p>
+                            <h3>Hotel Cavour</h3>
+                        </div>
+                        <div class="lodging-card-body">
+                            <p>In occasione del Raduno, l'hotel riserva ai partecipanti uno sconto del <strong>10% sulla tariffa del giorno</strong> per soggiorni dal <strong>20 al 23 maggio 2027</strong>.</p>
+                            <ul class="lodging-details">
+                                <li>Indirizzo: Via Fatebenefratelli 21, 20121 Milano.</li>
+                                <li>La tariffa e la disponibilità vanno verificate direttamente con la struttura.</li>
+                            </ul>
+                            <div class="lodging-links">
+                                <a href="https://www.hotelcavour.it/" target="_blank" rel="noopener noreferrer">Sito ufficiale</a>
+                                <a href="mailto:specialevents@hotelcavour.it">Email</a>
+                                <a href="tel:+3902620001">+39 02 620001</a>
+                                <a href="https://maps.google.com/?q=Hotel+Cavour+Via+Fatebenefratelli+21+Milano" target="_blank" rel="noopener noreferrer">Mappa</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="lodging-card">
+                        <div class="lodging-card-header">
+                            <p class="lodging-location">Milano · Stazione Centrale</p>
+                            <h3>Doria Grand Hotel</h3>
+                        </div>
+                        <div class="lodging-card-body">
+                            <p>Per soggiorni dal <strong>20 al 23 maggio 2027</strong>, prenotando direttamente sul sito dell'hotel e inserendo il codice <strong>DGH10</strong> si accede alla Migliore Tariffa Disponibile al momento della prenotazione. La proposta non specifica una percentuale di sconto.</p>
+                            <ul class="lodging-details">
+                                <li>Il sistema consente di prenotare al massimo 3 camere per volta.</li>
+                                <li>L'offerta non prevede il blocco di camere o servizi.</li>
+                                <li>Roof Top al 12° piano, con vista a 360° sullo skyline di Milano; dettagli su Instagram @doriagrandhotelrooftop.</li>
+                                <li>Garage automatizzato non prenotabile: € 3,50 all'ora o € 30 per 24 ore; altezza massima dei veicoli 2 m.</li>
+                                <li>L'hotel è fuori dalla ZTL e dall'Area C. Nel garage, parcheggiare solo negli stalli con indicazione “SOSTA LIBERA”.</li>
+                                <li>Indirizzo: Viale Andrea Doria 22, 20124 Milano.</li>
+                            </ul>
+                            <div class="lodging-links">
+                                <a href="https://www.doriagrandhotel.it/" target="_blank" rel="noopener noreferrer">Sito ufficiale e prenotazioni</a>
+                                <a href="mailto:sales@doriagrandhotel.it">Email</a>
+                                <a href="tel:+390267411333">+39 02 67411333</a>
+                                <a href="https://www.instagram.com/doriagrandhotelrooftop/" target="_blank" rel="noopener noreferrer">Roof Top · Instagram</a>
+                                <a href="https://maps.google.com/?q=Doria+Grand+Hotel+Viale+Andrea+Doria+22+Milano" target="_blank" rel="noopener noreferrer">Mappa</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                    <article class="lodging-card">
+                        <div class="lodging-card-header">
+                            <p class="lodging-location">Magenta · Milano</p>
+                            <h3>B&amp;B Al Parco</h3>
+                        </div>
+                        <div class="lodging-card-body">
+                            <p>Promozione per il Raduno dei Bersaglieri 2027 a Vigevano.</p>
+                            <dl class="lodging-prices">
+                                <div class="lodging-price-row"><dt>Camera singola</dt><dd>€ 50</dd></div>
+                                <div class="lodging-price-row"><dt>Camera doppia</dt><dd>€ 90</dd></div>
+                                <div class="lodging-price-row"><dt>Soluzione 6/7 posti letto</dt><dd>€ 45 a persona (minimo 3 persone)</dd></div>
+                            </dl>
+                            <ul class="lodging-details">
+                                <li>Camera comunicante disponibile.</li>
+                                <li>Indirizzo: Via Isonzo 75, Magenta (MI).</li>
+                                <li>La struttura non dispone di un sito internet.</li>
+                            </ul>
+                            <div class="lodging-links">
+                                <a href="tel:+393336124906">333 6124906</a>
+                            </div>
+                        </div>
+                    </article>
+
+                <p class="lodging-sources">Le condizioni economiche e commerciali riportate derivano dalle proposte inviate dalle strutture; le descrizioni aggiuntive e i collegamenti rimandano ai rispettivi siti ufficiali. Prezzi, servizi, disponibilità e condizioni possono cambiare: fanno fede la conferma e le condizioni fornite direttamente dall'hotel.</p>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Raduno Nazionale Bersaglieri 2027</h4>
+                    <p>Vigevano · 20-23 maggio 2027</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Link utili</h4>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="program.html">Programma</a></li>
+                        <li><a href="alloggi.html">Alloggi</a></li>
+                        <li><a href="contact.html">Contatti</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contatti</h4>
+                    <p><a href="mailto:info@radunobersaglieri2027.com">info@radunobersaglieri2027.com</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Raduno Nazionale Bersaglieri 2027. Tutti i diritti riservati.</p>
+            </div>
+        </footer>
+
+        <script src="../js/script.js"></script>
+        <script src="../js/hide-botpress-branding.js"></script>
+    </body>
+</html>

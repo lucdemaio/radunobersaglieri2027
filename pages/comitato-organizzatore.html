@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="it">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Comitato Organizzatore - Raduno Nazionale Bersaglieri 2027</title>
+        <link rel="stylesheet" href="../css/styles.css" />
+        <script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+        <script
+            src="https://files.bpcontent.cloud/2026/05/23/15/20260523153005-SQ76N0O8.js"
+            defer
+        ></script>
+        <style>
+            .committee-intro {
+                max-width: 820px;
+                margin: 0 auto 3rem;
+                text-align: center;
+                color: var(--text-light);
+                font-size: 1.05rem;
+                line-height: 1.8;
+            }
+
+            .committee-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+                gap: 1.5rem;
+                margin-bottom: 3.5rem;
+            }
+
+            .committee-card {
+                background: white;
+                padding: 1.75rem;
+                border-radius: 10px;
+                border-top: 4px solid var(--primary-color);
+                box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+                transition: var(--transition);
+            }
+
+            .committee-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 30px rgba(196, 91, 62, 0.2);
+            }
+
+            .committee-card h3 {
+                color: var(--primary-color);
+                font-size: 1.15rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .committee-card p {
+                color: var(--text-light);
+                line-height: 1.6;
+                margin: 0;
+            }
+
+            .committee-role {
+                display: block;
+                color: var(--dark-bg);
+                font-size: 0.9rem;
+                font-weight: 600;
+                margin-top: 0.35rem;
+            }
+        </style>
+    </head>
+    <body>
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="../index.html" class="nav-logo" style="text-decoration: none">
+                    <img src="../logo/Logo ANB Ufficiale.png" alt="Bersaglieri 2027" />
+                </a>
+                <button class="mobile-menu-toggle" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="../personalita.html">Personalità</a></li>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="about.html">Chi Siamo</a></li>
+                    <li><a href="program.html">Programma</a></li>
+                    <li><a href="raduni-storici.html">Raduni Storici</a></li>
+                    <li><a href="fanfare.html">Fanfare</a></li>
+                    <li><a href="gallery.php">Galleria</a></li>
+                    <li><a href="itinerari.html">Itinerari e punti di interesse</a></li>
+                    <li><a href="rassegnastampa.html">Rassegna Stampa</a></li>
+                    <li><a href="comitato-organizzatore.html" aria-current="page">Comitato organizzatore</a></li>
+                    <li><a href="contact.html">Contatti</a></li>
+                    <li>
+                        <a href="../app radunobersaglieri2027.apk" class="app-logo-link" data-app-logo="../logo/logo mauro trasparente.png" aria-label="Scarica l'app ufficiale del Raduno Bersaglieri 2027">
+                            <img src="../logo/logo mauro trasparente.png" alt="App Raduno Bersaglieri 2027" />
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.facebook.com/profile.php?id=61591016851486" target="_blank" rel="noopener noreferrer" class="facebook-link" aria-label="Seguici su Facebook">
+                            <svg class="facebook-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" /></svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.instagram.com/vigevano2027/" target="_blank" rel="noopener noreferrer" class="instagram-link" aria-label="Seguici su Instagram">
+                            <svg class="instagram-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.28-.07-1.689-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" /></svg>
+                        </a>
+                    </li>
+                </ul>
+                <a href="https://www.assobersaglieri.it" class="nav-logo nav-logo-right" target="_blank" rel="noopener noreferrer" aria-label="Associazione Nazionale Bersaglieri">
+                    <img src="../logo/Logo ANB Ufficiale.png" alt="Logo ANB Ufficiale" />
+                </a>
+            </div>
+        </nav>
+
+        <section class="hero" style="margin-top: 60px; min-height: 50vh">
+            <div class="particles"></div>
+            <div class="hero-content" style="grid-template-columns: 1fr">
+                <div class="hero-text" style="text-align: center">
+                    <h1 class="hero-title">Comitato Organizzatore</h1>
+                    <p class="hero-subtitle">74&#176; Raduno Nazionale Bersaglieri - Vigevano 2027</p>
+                </div>
+            </div>
+        </section>
+
+        <main>
+            <section class="about">
+                <div class="container">
+                    <p class="committee-intro">
+                        Il Comitato Organizzatore coordina le attivit&#224; e le persone che contribuiscono alla realizzazione del 74&#176; Raduno Nazionale Bersaglieri di Vigevano.
+                    </p>
+
+                    <div class="section-header">
+                        <h2>Consiglio Direttivo</h2>
+                        <div class="divider"></div>
+                    </div>
+                    <div class="committee-grid">
+                        <article class="committee-card"><h3>Pietro Luigi Ugazio</h3><p class="committee-role">Presidente</p></article>
+                        <article class="committee-card"><h3>Francesco Garanzini</h3><p class="committee-role">Vicepresidente - Eventi di avvicinamento</p></article>
+                        <article class="committee-card"><h3>Paolo Feraboli</h3><p class="committee-role">Tesoriere</p></article>
+                        <article class="committee-card"><h3>Mauro Capra</h3><p class="committee-role">Segretario - Ospitalit&#224; fanfare</p></article>
+                        <article class="committee-card"><h3>Simona Canazza</h3><p class="committee-role">Rapporti con le Istituzioni</p></article>
+                        <article class="committee-card"><h3>Daniele Bai</h3><p class="committee-role">Social e report fotografici</p></article>
+                    </div>
+
+                    <div class="section-header">
+                        <h2>Componenti Comitato Operativo</h2>
+                        <div class="divider"></div>
+                    </div>
+                    <div class="committee-grid">
+                        <article class="committee-card"><h3>Luca De Maio</h3><p class="committee-role">Web Master - Social</p></article>
+                        <article class="committee-card"><h3>Agostino Fiore</h3><p class="committee-role">Controllo strutture, logistica</p></article>
+                        <article class="committee-card"><h3>Sergio Boni</h3><p class="committee-role">Ufficio stampa</p></article>
+                        <article class="committee-card"><h3>Marco Cavalli</h3><p class="committee-role">Ospitalit&#224; fanfare</p></article>
+                        <article class="committee-card"><h3>Giovanni Castelli</h3><p class="committee-role">Grafica e Numero Unico</p></article>
+                        <article class="committee-card"><h3>Pietro Ceriotti</h3><p class="committee-role">Cerimoniere e speaker</p></article>
+                        <article class="committee-card"><h3>Giuseppe Morelli</h3><p class="committee-role">Solidariet&#224;</p></article>
+                        <article class="committee-card"><h3>Gianfranco Moresco</h3><p class="committee-role">Solidariet&#224;</p></article>
+                        <article class="committee-card"><h3>Valentino Rocchi</h3><p class="committee-role">Solidariet&#224;</p></article>
+                        <article class="committee-card"><h3>Giuseppe Galletta</h3><p class="committee-role">Bandi e concorsi</p></article>
+                        <article class="committee-card"><h3>Walter Attisani</h3><p class="committee-role">Contatti commercianti e artigiani</p></article>
+                        <article class="committee-card"><h3>Floriano Capra</h3><p class="committee-role">Supporto esterno</p></article>
+                        <article class="committee-card"><h3>Adriano Larioli</h3><p class="committee-role">Supporto esterno</p></article>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Raduno Nazionale Bersaglieri 2027</h4>
+                    <p>Vigevano - Maggio 2027</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Link Utili</h4>
+                    <ul>
+                        <li><a href="about.html">Chi Siamo</a></li>
+                        <li><a href="program.html">Programma</a></li>
+                        <li><a href="comitato-organizzatore.html">Comitato organizzatore</a></li>
+                        <li><a href="contact.html">Contatti</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contatti Rapidi</h4>
+                    <p>Email: <a href="mailto:info@radunobersaglieri2027.com">info@radunobersaglieri2027.com</a></p>
+                    <p>Telefono: <a href="tel:+393515814615">+39 3515814615</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2026 Raduno Nazionale Bersaglieri 2027. Tutti i diritti riservati.</p></div>
+        </footer>
+
+        <script src="../js/script.js"></script>
+    </body>
+</html>

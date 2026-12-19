@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="it">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Descrizione Logo Ufficiale - 74° Raduno Nazionale Bersaglieri</title>
+        <link rel="stylesheet" href="../css/styles.css" />
+        <style>
+            body {
+                background: #f8f9fa;
+            }
+
+            .page-description {
+                padding-top: 120px;
+                min-height: 100vh;
+            }
+
+            .page-description .container {
+                position: relative;
+            }
+
+            .close-page-btn {
+                position: absolute;
+                top: 1rem;
+                right: 2rem;
+                width: 48px;
+                height: 48px;
+                border: none;
+                border-radius: 50%;
+                background: rgba(26, 26, 46, 0.9);
+                color: #fff;
+                font-size: 1.8rem;
+                font-weight: 700;
+                line-height: 1;
+                cursor: pointer;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+                transition: transform 0.2s ease, background 0.2s ease;
+                z-index: 5;
+            }
+
+            .close-page-btn:hover {
+                transform: rotate(90deg) scale(1.05);
+                background: #c45b3e;
+            }
+
+            .description-card {
+                position: relative;
+                background: #ffffff;
+                padding: 3rem;
+                border-radius: 20px;
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+                border-top: 4px solid var(--primary-color);
+            }
+
+            .description-card p,
+            .description-card li {
+                color: var(--text-light);
+                font-size: 1.04rem;
+                line-height: 1.8;
+            }
+
+            .description-card ul {
+                margin-left: 1.5rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .description-card strong {
+                color: var(--dark-bg);
+            }
+
+            .highlight {
+                color: #1a7f3e;
+                font-weight: 700;
+            }
+
+            .back-link {
+                display: inline-block;
+                margin-top: 1rem;
+                text-decoration: none;
+                background: linear-gradient(135deg, var(--primary-color), #e67c4f);
+                color: var(--white);
+                padding: 0.9rem 1.8rem;
+                border-radius: 50px;
+                font-weight: 700;
+                transition: transform 0.2s ease, box-shadow 0.2s ease;
+            }
+
+            .back-link:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 12px 25px rgba(196, 91, 62, 0.3);
+            }
+
+            @media (max-width: 700px) {
+                .description-card {
+                    padding: 2rem 1.25rem;
+                }
+
+                .close-page-btn {
+                    top: 0.75rem;
+                    right: 1rem;
+                    width: 42px;
+                    height: 42px;
+                    font-size: 1.5rem;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="../index.html" class="nav-logo" style="text-decoration: none">
+                    <img src="../logo/Logo ANB Ufficiale.png" alt="Bersaglieri 2027" />
+                </a>
+
+                <button
+                    class="mobile-menu-toggle"
+                    id="mobileMenuBtn"
+                    aria-label="Toggle menu"
+                    aria-expanded="false"
+                >
+                    ☰
+                </button>
+
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="../personalita.html">Personalità</a></li>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="about.html">Chi Siamo</a></li>
+                    <li><a href="program.html">Programma</a></li>
+                    <li><a href="raduni-storici.html">Raduni Storici</a></li>
+                    <li><a href="fanfare.html">Fanfare</a></li>
+                    <li><a href="gallery.php">Galleria</a></li>
+                    <li><a href="itinerari.html">Itinerari e punti di interesse</a></li>
+                    <li><a href="rassegnastampa.html">Rassegna Stampa</a></li>
+                    <li><a href="comitato-organizzatore.html">Comitato organizzatore</a></li>
+                    <li><a href="contact.html">Contatti</a></li>
+                    <li>
+                        <a href="../app radunobersaglieri2027.apk" class="app-logo-link" data-app-logo="../logo/logo mauro trasparente.png" aria-label="Scarica l'app ufficiale del Raduno Bersaglieri 2027">
+                            <img src="../logo/logo mauro trasparente.png" alt="App Raduno Bersaglieri 2027" />
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.facebook.com/profile.php?id=61591016851486" target="_blank" rel="noopener noreferrer" class="facebook-link" aria-label="Seguici su Facebook">
+                            <svg class="facebook-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.instagram.com/vigevano2027/" target="_blank" rel="noopener noreferrer" class="instagram-link" aria-label="Seguici su Instagram">
+                            <svg class="instagram-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                    </li>
+                </ul>
+
+                <a href="https://www.assobersaglieri.it" class="nav-logo nav-logo-right" target="_blank" rel="noopener noreferrer" aria-label="Associazione Nazionale Bersaglieri">
+                    <img src="../logo/Logo ANB Ufficiale.png" alt="Logo ANB Ufficiale" />
+                </a>
+            </div>
+        </nav>
+
+        <main class="page-description">
+            <section class="about">
+                <div class="container">
+                    <button class="close-page-btn" type="button" aria-label="Chiudi pagina" onclick="closeLogoPage()">×</button>
+
+                    <div class="description-card">
+                        <h2 style="font-size: clamp(1.8rem, 2vw, 2.5rem); line-height: 1.2; margin: 0 0 1.5rem; color: var(--dark-bg); text-align: center;">Descrizione Logo Ufficiale del 74° Raduno Nazionale Bersaglieri</h2>
+
+                        <p><span style="font-size: 1.3em;">🟢</span> <strong>Contesto generale</strong><br>
+                        Il logo è composto su sfondo chiaro ed è dominato dai colori della bandiera italiana: verde, bianco e rosso, insieme al nero tipico del cappello bersaglieresco.</p>
+
+                        <p><span style="font-size: 1.3em;">🎩</span> <strong>Elemento principale (in alto a sinistra)</strong><br>
+                        È raffigurato il cappello piumato dei Bersaglieri: Colore nero lucido con falda larga.<br>
+                        Decorato con una coccarda tricolore (verde al centro, bianco e rosso all’esterno).<br>
+                        Sul lato sinistro si sviluppano lunghe piume stilizzate nei colori: verde scuro – bianco - rosso<br>
+                        Queste piume hanno un andamento fluido e dinamico, richiamando il movimento e la corsa tipica del corpo dei Bersaglieri.</p>
+
+                        <p><span style="font-size: 1.3em;">🏛️</span> <strong>Elementi architettonici (parte centrale e destra)</strong><br>
+                        Sono rappresentati in stile grafico lineare verde:</p>
+
+                        <ul>
+                            <li>Una cinta muraria merlata (Castello Sforzesco), simbolo storico della città.</li>
+                            <li>Un edificio centrale con tetto a punta. La torre alta con orologio sulla destra, molto riconoscibile (Torre del Bramante).</li>
+                        </ul>
+
+                        <p>Tutto il complesso è racchiuso da un arco verde che parte dalla sinistra e avvolge la scena fino alla torre, creando un effetto di unità.</p>
+
+                        <p><span style="font-size: 1.3em;">🔢</span> <strong>Numero del raduno</strong><br>
+                        Al centro in evidenza: “74°” in grande formato - Colore rosso con contorno marcato.</p>
+
+                        <p><span style="font-size: 1.3em;">📝</span> <strong>Testo</strong><br>
+                        Sotto il numero sono presenti le scritte:<br>
+                        “RADUNO NAZIONALE” “BERSAGLIERI” “- 2027 -” “VIGEVANO”</p>
+
+                        <p><span style="font-size: 1.3em;">🎨</span> <strong>Stile grafico</strong><br>
+                        Combinazione di:<br>
+                        • elementi realistici (il cappello)<br>
+                        • elementi stilizzati (gli edifici)<br>
+                        Uso deciso dei colori della nostra bandiera per rafforzare l’identità nazionale.</p>
+
+                        <p><span style="font-size: 1.3em;">⭐</span> <strong>In sintesi:</strong><br>
+                        Il logo trasmette:<br>
+                        • Tradizione militare (cappello e piume)<br>
+                        • Identità locale (architettura di Vigevano)<br>
+                        • Orgoglio nazionale (colori e composizione)<br>
+                        • Dinamismo, grazie alle piume e alle linee curve</p>
+
+                        <a class="back-link" href="../index.html">Torna alla Home</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <script src="../js/script.js"></script>
+        <script>
+            function closeLogoPage() {
+                if (window.opener) {
+                    window.close();
+                    return;
+                }
+
+                window.history.back();
+                setTimeout(function () {
+                    if (!window.closed && document.referrer) {
+                        window.location.href = '../index.html';
+                    }
+                }, 200);
+            }
+        </script>
+    </body>
+</html>

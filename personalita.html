@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="it">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Le biografie dei generali Benito Pochesci, Vezio Vicini e Giuseppenicola Tota, protagonisti della storia e dei valori bersaglieri."
+        />
+        <title>Personalità - Raduno Nazionale Bersaglieri 2027</title>
+        <link rel="stylesheet" href="css/styles.css" />
+        <style>
+            .personalita-hero {
+                min-height: 42vh;
+                margin-top: 60px;
+                padding: 3rem 2rem;
+                background:
+                    linear-gradient(
+                        120deg,
+                        rgba(18, 29, 43, 0.95),
+                        rgba(44, 62, 80, 0.88)
+                    );
+            }
+
+            .personalita-hero .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .personalita-hero .hero-title {
+                margin-bottom: 0.75rem;
+            }
+
+            .personalita-intro {
+                max-width: 780px;
+                margin: 0 auto;
+                color: var(--text-light);
+                font-size: 1.08rem;
+                line-height: 1.8;
+                text-align: center;
+            }
+
+            .personalita-profiles {
+                display: grid;
+                gap: 2rem;
+                margin-top: 3rem;
+            }
+
+            .personalita-profile {
+                display: grid;
+                grid-template-columns: minmax(230px, 0.72fr) minmax(0, 1.8fr);
+                gap: 2.5rem;
+                align-items: start;
+                padding: 2.5rem;
+                background: var(--white);
+                border-radius: 16px;
+                border-top: 4px solid var(--primary-color);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            }
+
+            .personalita-portrait {
+                margin: 0;
+                text-align: center;
+            }
+
+            .personalita-portrait img {
+                display: block;
+                width: 100%;
+                max-width: 340px;
+                max-height: 430px;
+                margin: 0 auto;
+                border-radius: 12px;
+                object-fit: cover;
+                object-position: center top;
+                box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+            }
+
+            .personalita-portrait figcaption {
+                margin-top: 0.9rem;
+                color: var(--text-light);
+                font-size: 0.9rem;
+            }
+
+            .personalita-copy h2 {
+                margin-bottom: 0.35rem;
+                color: var(--dark-bg);
+                font-size: 2rem;
+                line-height: 1.25;
+            }
+
+            .personalita-grado {
+                display: inline-block;
+                margin-bottom: 1.2rem;
+                color: var(--primary-color);
+                font-size: 0.92rem;
+                font-weight: 700;
+                letter-spacing: 0.04em;
+                text-transform: uppercase;
+            }
+
+            .personalita-copy p {
+                margin-bottom: 1rem;
+                color: var(--text-light);
+                line-height: 1.8;
+            }
+
+            .personalita-copy h3 {
+                margin: 1.5rem 0 0.65rem;
+                color: var(--secondary-color);
+                font-size: 1.15rem;
+            }
+
+            .personalita-copy ul {
+                margin: 0 0 1rem 1.2rem;
+                color: var(--text-light);
+            }
+
+            .personalita-copy li {
+                margin-bottom: 0.45rem;
+                padding-left: 0.2rem;
+                line-height: 1.7;
+            }
+
+            .personalita-intervista {
+                margin-top: 2rem;
+                padding: 1.5rem;
+                border-left: 4px solid var(--primary-color);
+                background: rgba(196, 91, 62, 0.06);
+                border-radius: 0 12px 12px 0;
+            }
+
+            .personalita-intervista h3 {
+                margin-top: 0;
+            }
+
+            .personalita-intervista-intestazione {
+                font-weight: 700;
+                color: var(--dark-bg) !important;
+            }
+
+            .personalita-intervista-turno {
+                margin-bottom: 1.2rem;
+            }
+
+            .personalita-intervista-turno:last-child {
+                margin-bottom: 0;
+            }
+
+            .personalita-intervista-turno strong {
+                color: var(--dark-bg);
+            }
+
+            .personalita-intervista video {
+                display: block;
+                width: 100%;
+                margin: 0 0 1.5rem;
+                border-radius: 12px;
+                background: #000;
+            }
+
+            .personalita-valori {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.6rem;
+                margin-top: 1rem;
+                list-style: none;
+            }
+
+            .personalita-valori li {
+                margin: 0;
+                padding: 0.45rem 0.8rem;
+                border-radius: 999px;
+                background: rgba(196, 91, 62, 0.1);
+                color: var(--secondary-color);
+                font-size: 0.9rem;
+                font-weight: 600;
+            }
+
+            @media (max-width: 768px) {
+                .personalita-hero {
+                    min-height: 30vh;
+                    margin-top: 70px;
+                }
+
+                .personalita-profile {
+                    grid-template-columns: 1fr;
+                    gap: 1.5rem;
+                    padding: 1.5rem;
+                }
+
+                .personalita-portrait img {
+                    max-height: 360px;
+                    width: auto;
+                    max-width: 100%;
+                }
+
+                .personalita-copy h2 {
+                    font-size: 1.65rem;
+                }
+            }
+
+            @media (max-width: 480px) {
+                .personalita-hero {
+                    padding: 2rem 1rem;
+                }
+
+                .personalita-profile {
+                    padding: 1.2rem;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <nav class="navbar">
+            <div class="nav-container">
+                <a
+                    href="index.html"
+                    class="nav-logo"
+                    style="text-decoration: none"
+                    aria-label="Raduno Nazionale Bersaglieri 2027 - Home"
+                >
+                    <img
+                        src="logo/Logo ANB Ufficiale.png"
+                        alt="Logo Associazione Nazionale Bersaglieri"
+                    />
+                </a>
+                <button
+                    class="mobile-menu-toggle"
+                    id="mobileMenuBtn"
+                    aria-label="Apri o chiudi il menu"
+                    aria-expanded="false"
+                >
+                    ☰
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="personalita.html">Personalità</a></li>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="pages/about.html">Chi Siamo</a></li>
+                    <li><a href="pages/program.html">Programma</a></li>
+                    <li><a href="pages/raduni-storici.html">Raduni Storici</a></li>
+                    <li><a href="pages/fanfare.html">Fanfare</a></li>
+                    <li><a href="pages/gallery.php">Galleria</a></li>
+                    <li><a href="pages/contact.html">Contatti</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <header class="hero personalita-hero">
+            <div class="particles" aria-hidden="true"></div>
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        I protagonisti della tradizione bersaglieresca
+                    </h1>
+                    <p class="hero-subtitle">
+                        Uomini, storie e valori che attraversano la tradizione
+                        cremisi
+                    </p>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="about">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Tre percorsi, una stessa passione</h2>
+                        <div class="divider"></div>
+                        <p class="personalita-intro">
+                            Le vicende di tre generali legati alla storia dei
+                            Bersaglieri e al Raduno Nazionale di Vigevano 2027:
+                            il servizio, la memoria e lo spirito di corpo
+                            raccontati attraverso le loro esperienze.
+                        </p>
+                    </div>
+
+                    <div class="personalita-profiles">
+                        <article class="personalita-profile">
+                            <figure class="personalita-portrait">
+                                <img
+                                    src="personalita/giuseppenicolatota.png"
+                                    alt="Il generale Giuseppenicola Tota"
+                                    loading="lazy"
+                                />
+                                <figcaption>
+                                    Generale C.A. Giuseppenicola Tota
+                                </figcaption>
+                            </figure>
+                            <div class="personalita-copy">
+                                <h2>Giuseppenicola Tota</h2>
+                                <span class="personalita-grado">
+                                    Generale di Corpo d'Armata · Presidente
+                                    Nazionale dell'Associazione Nazionale
+                                    Bersaglieri
+                                </span>
+                                <p>
+                                    Nato a Corato il 4 maggio 1960, Giuseppenicola
+                                    Tota ha iniziato la carriera militare nel
+                                    1979, frequentando l'Accademia Militare di
+                                    Modena. Bersagliere, ha affiancato a una
+                                    lunga esperienza operativa una formazione
+                                    nazionale e internazionale in ambito
+                                    strategico e di stato maggiore. È Presidente
+                                    Nazionale dell'Associazione Nazionale
+                                    Bersaglieri.
+                                </p>
+                                <h3>Comandi e missioni internazionali</h3>
+                                <p>
+                                    Ha comandato reparti bersaglieri e prestato
+                                    servizio in diversi teatri operativi:
+                                    Sarajevo con la missione SFOR, i Balcani,
+                                    l'Iraq e il Libano nell'ambito di UNIFIL.
+                                    Ha inoltre guidato l'Accademia Militare di
+                                    Modena e, raggiunto il grado di Generale di
+                                    Corpo d'Armata, ha ricoperto incarichi al
+                                    vertice delle Forze Operative Terrestri.
+                                </p>
+                                <h3>Innovazione e servizio</h3>
+                                <p>
+                                    Presso lo Stato Maggiore dell'Esercito si è
+                                    occupato di comunicazione, formazione e
+                                    riforme. Ha contribuito alla nascita di
+                                    campagne di reclutamento, del primo sito
+                                    internet ufficiale dell'Esercito e del
+                                    Manuale della Pubblica Informazione della
+                                    Forza Armata. Nel suo percorso figurano
+                                    riconoscimenti militari e civili, tra cui
+                                    la nomina a Grande Ufficiale al Merito
+                                    della Repubblica Italiana.
+                                </p>
+                                <p>
+                                    Accanto all'impegno istituzionale, coltiva
+                                    la passione per il ciclismo fuoristrada ed
+                                    è legato alle proprie radici pugliesi e
+                                    alle comunità incontrate nel corso del
+                                    servizio.
+                                </p>
+                                <section
+                                    class="personalita-intervista"
+                                    aria-labelledby="intervista-tota-title"
+                                >
+                                    <h3 id="intervista-tota-title">
+                                        Intervista al Presidente Nazionale A.N.B.
+                                    </h3>
+                                    <p class="personalita-intervista-intestazione">
+                                        74° Raduno Nazionale Bersaglieri -
+                                        Vigevano 2027<br />
+                                        Intervista realizzata a Vigevano il
+                                        31/10/2026<br />
+                                        Trascrizione ufficiale dell'intervista
+                                        al Generale di Corpo d'Armata
+                                        Giuseppenicola Tota
+                                    </p>
+                                    <video
+                                        controls
+                                        preload="metadata"
+                                        playsinline
+                                        aria-label="Video dell'intervista al Generale Giuseppenicola Tota"
+                                    >
+                                        <source
+                                            src="personalita/intervista%20tota%202026-10-31%20at%2016.12.56.mp4"
+                                            type="video/mp4"
+                                        />
+                                        Il browser non supporta la riproduzione
+                                        video HTML5.
+                                    </video>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Intervistatore:</strong> Bene,
+                                        siamo a Vigevano col Presidente
+                                        Nazionale dell'Associazione Nazionale
+                                        Bersaglieri, al quale dobbiamo rivolgere
+                                        alcune domande. Dalla tradizione alla
+                                        guida dell'associazione. Signor
+                                        Generale, nel settembre del 1979 lei
+                                        varcava la soglia della Accademia
+                                        Militare di Modena con il 161° corso
+                                        "Esempio". Quanto di quel nome di corso
+                                        ha guidato la sua carriera e come
+                                        intende applicarlo oggi alla guida
+                                        dell'Associazione Nazionale Bersaglieri?
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Gen. Giuseppenicola Tota:</strong>
+                                        Ma è stato proprio l'esempio a... a
+                                        guidare la mia carriera. Perché intanto
+                                        ho capito che dando l'esempio si riesce
+                                        veramente a superare tanti ostacoli. E
+                                        pensavo, ad esempio, a quei comandanti
+                                        di compagnia, a quei comandanti di
+                                        plotone che, durante periodi importanti,
+                                        dovevano portarsi dietro, anche nel
+                                        pericolo, i loro bersaglieri, i loro...
+                                        i loro uomini. Nello studio della
+                                        leadership si capisce che solamente con
+                                        l'esempio si riesce a... a convincere,
+                                        a fare gruppo. Quindi è stato proprio
+                                        il nome del mio corso, che è stato tra
+                                        l'altro, lo devo dire, il primo corso a
+                                        portare il nome. Nome che poi è stato
+                                        ripetuto ogni 20 anni, perché sono
+                                        stati dati 20 nomi di valore e con lo
+                                        stemma di corso sono stati ripetuti
+                                        negli anni. Quindi è questo che... che
+                                        ha guidato la mia... la mia idea di
+                                        comandante.
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Intervistatore:</strong> Bene.
+                                        Lei, Signor Generale o Presidente, ha
+                                        guidato storici reggimenti e brigate in
+                                        territori complessi come la Macedonia,
+                                        il Kosovo, l'Irak con l'antica Babilonia,
+                                        e il Libano. In queste missioni di pace,
+                                        quanto è stato importante lo spirito di
+                                        corpo tipicamente bersaglieresco per
+                                        fare breccia e dialogare con le
+                                        popolazioni civili locali?
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Gen. Giuseppenicola Tota:</strong>
+                                        Ma è stato importante. È stato
+                                        importante perché mi sono accorto che
+                                        proprio lo spirito bersaglieresco che
+                                        noi diciamo, no, quello della fraternità,
+                                        del gruppo, della goliardia, dell'amor
+                                        patrio, della fraternità, ha breccia nei
+                                        cuori di chi... della gente che vai lì
+                                        ad aiutare. Perché loro capiscono lo
+                                        spirito di chi si pone di fronte a loro.
+                                        E il successo noi lo abbiamo visto e
+                                        constatato con mano. Perché quello che
+                                        i reparti bersaglieri sono riusciti ad
+                                        ottenere, forse anche altri... forse
+                                        anche altri l'hanno fatto senza togliere
+                                        niente a nessuno, però quello che sarà
+                                        dato, ad esempio, e riconosciuto al 1°
+                                        Reggimento Bersaglieri fra qualche
+                                        giorno a Firenze, cioè un Ordine
+                                        Militare d'Italia ed è il secondo che
+                                        ottiene in 10 anni, ne è la
+                                        testimonianza. Cioè, i bersaglieri
+                                        quando sono andati all'estero, quando
+                                        si sono posti per riappacificare
+                                        territori, l'hanno fatto con il cuore
+                                        e... e hanno ottenuto risultati.
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Intervistatore:</strong> Bene.
+                                        Il sito internet ufficiale del raduno
+                                        di Vigevano 2027 è già attivo e sta
+                                        aggregando migliaia di iscritti. Da
+                                        pioniere del web dell'esercito, avendo
+                                        curato la nascita del primo sito della
+                                        forza armata, quanto ritiene vitale la
+                                        rete per preparare, unire e coordinare
+                                        un flusso previsto di bersaglieri e
+                                        simpatizzanti?
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Gen. Giuseppenicola Tota:</strong>
+                                        No, e io lo tengo importantissimo,
+                                        efficace. Me lo stanno dicendo in
+                                        tantissimi, soprattutto giovani.
+                                        Soprattutto giovani mi stanno dicendo
+                                        che stanno seguendo questo nostro sito,
+                                        che è un modo di comunicare. È un modo
+                                        di comunicare abbastanza evoluto,
+                                        vicino alla gente, che riguarda anche
+                                        il sociale, per carità, ma è flessibile
+                                        e dà informazioni. Tra l'altro tutto
+                                        questo sito che voi state facendo in
+                                        maniera veramente professionale viene
+                                        anche fuori da esperienze che abbiamo
+                                        fatto. Esperienze che abbiamo fatto che
+                                        voi state implementando, quindi è
+                                        importante, è importante avere questo
+                                        modo di comunicare e fornire
+                                        informazioni ai nostri... ai nostri
+                                        associati e al cittadino in generale.
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Intervistatore:</strong> Bene.
+                                        La sfilata della domenica si concluderà
+                                        con il leggendario passo di corsa per
+                                        le vie di questa splendida città ducale.
+                                        Qual è il suo personale invito, la sua
+                                        carica emotiva rivolta a tutte le
+                                        sezioni d'Italia per spingerle a
+                                        convergere in massa a Vigevano?
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Gen. Giuseppenicola Tota:</strong>
+                                        Ma io dico che ne vale la pena. Perché
+                                        intanto è una parte d'Italia che io ho
+                                        scoperto solamente venendo qui, cioè
+                                        non ci si passa da Vigevano... Però la
+                                        sorpresa è grande per la bellezza della
+                                        città, per l'accoglienza della gente,
+                                        per la storia che... che è testimoniata
+                                        in queste vie del centro. Ci sono delle
+                                        lapidi che ci... che ci ricordano anche
+                                        momenti importanti della storia d'Italia.
+                                        E poi ci siamo tutti quanti noi, ci sono
+                                        i bersaglieri. E vi invito tutti quanti
+                                        a venire di corsa e andare di corsa, a
+                                        non andar via però di corsa, perché
+                                        gustiamoci questo... questo territorio,
+                                        questa gente e questa accoglienza che
+                                        già da questi giorni stiamo vedendo. E
+                                        vi saluto e vi dico arrivederci.
+                                    </p>
+                                </section>
+                            </div>
+                        </article><article class="personalita-profile">
+                            <figure class="personalita-portrait">
+                                <img
+                                    src="personalita/Pochesci.jpg"
+                                    alt="Il generale Benito Pochesci"
+                                    loading="lazy"
+                                />
+                                <figcaption>Generale C.A. Benito Pochesci</figcaption>
+                            </figure>
+                            <div class="personalita-copy">
+                                <h2>Benito Pochesci</h2>
+                                <span class="personalita-grado">
+                                    Generale di Corpo d'Armata
+                                </span>
+                                <p>
+                                    Per oltre quarant'anni al servizio
+                                    dell'Esercito, il generale Benito Pochesci
+                                    ha guidato reparti prestigiosi e ricoperto
+                                    incarichi di responsabilità. È Presidente
+                                    Nazionale Onorario dell'Associazione
+                                    Nazionale Bersaglieri e una figura di
+                                    riferimento per la memoria e le tradizioni
+                                    del Corpo.
+                                </p>
+                                <h3>Una carriera al servizio dei Bersaglieri</h3>
+                                <p>
+                                    Nel corso della carriera ha comandato l'8°
+                                    Reggimento Bersaglieri e la 3ª Brigata
+                                    Meccanizzata «Goito». Tra il 1980 e il 1981
+                                    ha guidato i Lagunari e le Truppe Anfibie a
+                                    Venezia; ha inoltre ricoperto incarichi di
+                                    comando in Sardegna. Nel 2000 gli è stata
+                                    conferita la Croce d'Argento al Merito
+                                    dell'Esercito; è Commendatore dell'Ordine al
+                                    Merito della Repubblica Italiana.
+                                </p>
+                                <h3>La memoria del Vajont</h3>
+                                <p>
+                                    La notte del 9 ottobre 1963, da giovane
+                                    ufficiale, fu tra i primi militari a
+                                    raggiungere l'area colpita dalla tragedia
+                                    del Vajont. La sua testimonianza richiama
+                                    l'impegno e la solidarietà dei militari
+                                    italiani nei soccorsi alla popolazione.
+                                </p>
+                                <p>
+                                    Decano dei Bersaglieri, continua a
+                                    trasmettere entusiasmo durante i Raduni
+                                    Nazionali, sfilando ancora al tradizionale
+                                    passo di corsa.
+                                </p>
+                                <section
+                                    class="personalita-intervista"
+                                    aria-labelledby="intervista-pochesci-title"
+                                >
+                                    <h3 id="intervista-pochesci-title">
+                                        Intervista al Generale di Corpo d'Armata
+                                        Benito Pochesci
+                                    </h3>
+                                    <p class="personalita-intervista-intestazione">
+                                        Decano dei Bersaglieri
+                                        dell'Associazione Nazionale Bersaglieri
+                                        (ANB)<br />
+                                        Vigevano, Palazzo Comunale<br />
+                                        Intervista realizzata a Vigevano il
+                                        31/10/2026
+                                    </p>
+                                    <video
+                                        controls
+                                        preload="metadata"
+                                        playsinline
+                                        aria-label="Video dell'intervista al Generale Benito Pochesci"
+                                    >
+                                        <source
+                                            src="personalita/intervista%20pochesci%202026-10-31%20at%2015.50.15.mp4"
+                                            type="video/mp4"
+                                        />
+                                        Il browser non supporta la riproduzione
+                                        video HTML5.
+                                    </video>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Intervistatore:</strong> Sì, ci
+                                        troviamo a Vigevano qua, nel Palazzo
+                                        Comunale, col Generale di Corpo
+                                        d'Armata Benito Pochesci, decano dei
+                                        bersaglieri della nostra associazione.
+                                        Signor Generale, dopo oltre un secolo
+                                        di storia dei raduni nazionali, dal
+                                        primo del 1923, che cosa rappresenta
+                                        oggi questo evento per la grande
+                                        famiglia dei fanti piumati e, in
+                                        particolare, per chi come lei incarna
+                                        la memoria storica del corpo?
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Gen. Benito Pochesci:</strong>
+                                        Intanto il raduno nazionale
+                                        rappresenta il culmine dell'attività
+                                        bersaglieresca di ogni anno. E
+                                        naturalmente rappresenta l'incontro di
+                                        varie generazioni che si sono
+                                        succedute a fare il servizio
+                                        militare: di ufficiali, di
+                                        sottufficiali, di bersaglieri di ogni
+                                        grado e di ogni... e di ogni
+                                        reggimento. Qui quest'anno,
+                                        naturalmente, la città di... di
+                                        Vigevano ospita questo raduno, ma a
+                                        maggior ragione perché qui, qualche
+                                        anno addietro, qualche decina di anni
+                                        fa, c'è stato il 25° Battaglione
+                                        Bersaglieri del Terzo Reggimento
+                                        Bersaglieri, poi diventato 28°, e ci
+                                        sono stati dei comandanti favolosi
+                                        come il Generale Versari, medaglia
+                                        d'argento al valore militare in
+                                        Russia. Quindi il raduno nazionale
+                                        rappresenta sempre questo punto
+                                        d'incontro fra generazioni, fra
+                                        bersaglieri di diversa età e di
+                                        diversi reggimenti.
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Intervistatore:</strong> Bene.
+                                        Il momento più iconico e atteso della
+                                        domenica è la grande sfilata al
+                                        tradizionale passo di corsa. Lei è
+                                        famoso per guidare i reparti correndo
+                                        con un'energia invidiabile. Che cosa
+                                        si prova in quel preciso istante e
+                                        quale messaggio vuole trasmettere ai
+                                        giovani bersaglieri che corrono al suo
+                                        fianco, qua, proprio qua a Vigevano?
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Gen. Benito Pochesci:</strong>
+                                        Beh, io il prossimo anno avrò 92 anni
+                                        e naturalmente mi prenoto già per la
+                                        corsa. Non so con quale reparto, con
+                                        quale fanfara la farò, ma sicuramente
+                                        farò la mia corsa. Che cosa rappresenta
+                                        la corsa di uno che ha 92 anni? Forse
+                                        un esempio a non mollare mai,
+                                        naturalmente a vivere la vita
+                                        bersaglieresca con entusiasmo, con
+                                        passione, perché è questa la nostra
+                                        caratteristica: l'amore, la passione
+                                        per le piume, per la vita militare che
+                                        si è fatta, per questo nostro spirito
+                                        bersaglieresco che, direi, è unico non
+                                        solo in... in Italia ma anche nel mondo.
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Intervistatore:</strong> Bene,
+                                        Generale. E in veste di Presidente
+                                        Nazionale Onorario dell'Associazione
+                                        Nazionale Bersaglieri, quali ritiene
+                                        siano i valori più importanti che il
+                                        corpo dei bersaglieri deve trasmettere
+                                        oggi alle nuove generazioni di italiani?
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Gen. Benito Pochesci:</strong>
+                                        La generosità e la disponibilità. Oggi
+                                        purtroppo, e lo vediamo quasi ogni
+                                        sabato – io vivo a Milano e vedo quello
+                                        che succede – questi giovani sono un
+                                        po' persi. Forse spetta a noi dare
+                                        l'esempio di essere più generosi, più
+                                        disponibili, più positivi... più
+                                        positivi. Ecco quello che io credo che
+                                        bisogna oggi trasmettere ai giovani,
+                                        alle giovani leve, è proprio questa
+                                        disponibilità, questa generosità verso
+                                        gli altri. Lasciar perdere di rompere
+                                        la testa ai carabinieri o di spaccare
+                                        le vetrine, ma magari andare in una
+                                        fanfara e imparare a suonare uno
+                                        strumento.
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Intervistatore:</strong> Bene,
+                                        Generale. Concludiamo lanciando un
+                                        appello dal sito ufficiale: quale
+                                        invito o messaggio speciale si sente
+                                        di rivolgere a tutte le sezioni ANB
+                                        d'Italia, ai simpatizzanti e alle
+                                        famiglie affinché non manchino a questo
+                                        storico raduno?
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Gen. Benito Pochesci:</strong>
+                                        Venite in massa, bersaglieri e
+                                        familiari, perché i familiari fanno
+                                        parte di noi stessi. La grande
+                                        famiglia... noi abbiamo ogni famiglia,
+                                        però la grande famiglia più grande è
+                                        quella dei bersaglieri. Vengano anche
+                                        i ragazzi. Io capisco le difficoltà di
+                                        quelli che sono... che abitano lontano,
+                                        so la Sicilia, la Sardegna, li capisco
+                                        perfettamente, però bisogna fare
+                                        qualche piccolo sacrificio pur di
+                                        essere qui in questa, tra l'altro,
+                                        bellissima città, Vigevano, che è
+                                        stata anche, come ripeto, sede di un
+                                        glorioso reparto dei bersaglieri.
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Intervistatore:</strong> Bene.
+                                        Grazie Signor Generale, la aspettiamo
+                                        sicuramente per la corsa qua a
+                                        Vigevano, in Piazza Ducale, per il
+                                        raduno nazionale. Grazie, grazie
+                                        Signor Generale.
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Gen. Benito Pochesci:</strong>
+                                        Grazie a voi. A voi.
+                                    </p>
+                                </section>
+                            </div>
+                        </article>
+
+                        <article class="personalita-profile">
+                            <figure class="personalita-portrait">
+                                <img
+                                    src="personalita/vicini.jpg"
+                                    alt="Il generale Vezio Vicini"
+                                    loading="lazy"
+                                />
+                                <figcaption>Generale di Divisione Vezio Vicini</figcaption>
+                            </figure>
+                            <div class="personalita-copy">
+                                <h2>Vezio Vicini</h2>
+                                <span class="personalita-grado">
+                                    Generale di Divisione
+                                </span>
+                                <p>
+                                    Conosciuto con affetto come «Papà Vezio»,
+                                    il generale Vezio Vicini ha dedicato la
+                                    propria vita al servizio delle istituzioni
+                                    e alla formazione delle nuove generazioni
+                                    di ufficiali. Le sue qualità umane e
+                                    professionali ne hanno fatto una figura
+                                    amata e rispettata nel mondo bersaglieresco.
+                                </p>
+                                <h3>Un legame speciale con Vigevano</h3>
+                                <p>
+                                    Fu proprio a Vigevano che assunse il suo
+                                    primo comando di compagnia, all'inizio di
+                                    una lunga carriera. La città ducale rimane
+                                    così un luogo centrale nella sua storia e
+                                    nella memoria che accompagna il Raduno
+                                    Nazionale del 2027.
+                                </p>
+                                <h3>Comando e formazione</h3>
+                                <p>
+                                    Vicini prestò servizio nell'8° Reggimento
+                                    Bersaglieri e comandò il Reggimento Allievi
+                                    dell'Accademia Militare di Modena,
+                                    contribuendo alla formazione di intere
+                                    generazioni di ufficiali. Da giovane
+                                    ufficiale partecipò inoltre alle operazioni
+                                    di soccorso per la popolazione colpita dal
+                                    disastro del Vajont nel 1963.
+                                </p>
+                                <p>
+                                    Patria, memoria, amicizia e orgoglio
+                                    cremisi: quattro valori che riassumono il
+                                    suo modo di intendere la vita militare e
+                                    associativa.
+                                </p>
+                                <ul class="personalita-valori" aria-label="I valori del generale Vicini">
+                                    <li>Patria</li>
+                                    <li>Memoria</li>
+                                    <li>Amicizia</li>
+                                    <li>Orgoglio cremisi</li>
+                                </ul>
+                                <section
+                                    class="personalita-intervista"
+                                    aria-labelledby="intervista-vicini-title"
+                                >
+                                    <h3 id="intervista-vicini-title">
+                                        Intervista al Generale Vezio Vicini
+                                    </h3>
+                                    <p class="personalita-intervista-intestazione">
+                                        In vista del Raduno Nazionale
+                                        Bersaglieri Vigevano 2027<br />
+                                        Evento: Raduno Nazionale Bersaglieri
+                                        2027 (Vigevano, 20-23 maggio 2027)<br />
+                                        Interlocutori: Pietro (intervistatore)
+                                        e il Generale<br />
+                                        Intervista telefonica effettuata il
+                                        31/10/2026 da Piazza Ducale, Vigevano
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Intervistatore:</strong>
+                                        Benissimo! Visto che mi serviva
+                                        l'intervista, e non perché... Allora,
+                                        c'è qua Pietro, facciamo le domande, va
+                                        bene?
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Generale:</strong> Benissimo!
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Pietro:</strong> Buongiorno
+                                        Generale.
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Generale:</strong> Buongiorno a
+                                        voi!
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Pietro:</strong> Qualche
+                                        domanda in vista del Raduno Nazionale
+                                        2027 qua a Vigevano. Lei ha un legame
+                                        storico e personale con Vigevano, vero?
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Generale:</strong> Certo. Io
+                                        sessant'anni fa ero lì. Sessant'anni
+                                        fa!
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Pietro:</strong> Ecco, allora
+                                        Generale... Generale, la città ducale
+                                        di Vigevano non è un luogo qualsiasi
+                                        per lei, vero? Proprio lei ha vissuto
+                                        il suo primo storico comando di
+                                        compagnia. Che effetto le fa sapere, a
+                                        distanza di anni, che questa stessa
+                                        città ospiterà l'evento bersaglieresco
+                                        più importante in assoluto?
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Generale:</strong> Prima di
+                                        tutto devo dire che io, dopo
+                                        sessant'anni, sono tornato a Vigevano
+                                        al raduno di due anni fa, che è stato
+                                        un bellissimo raduno lì a Vigevano. E
+                                        poi, indubbiamente, penso che proprio
+                                        sull'onda del successo di quel raduno
+                                        di due anni fa si è deciso di fare il
+                                        raduno nazionale a Vigevano, visto il
+                                        successo, la partecipazione e
+                                        l'accoglienza che la città ci ha
+                                        riservato.
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Pietro:</strong> Bene
+                                        Generale. Sentiamo un po':
+                                        recentemente il Capo di Stato Maggiore
+                                        della Difesa ha esaltato pubblicamente
+                                        la sua figura come esempio cristallino
+                                        di leadership e capacità di assumersi
+                                        responsabilità senza paura. Il Raduno
+                                        Nazionale del 2027 è prima di tutto
+                                        una grandiosa manifestazione di valori
+                                        comunitari. Quanto c'è bisogno di
+                                        questa leadership valoriale nella
+                                        società civile di oggi?
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Generale:</strong> Come sempre
+                                        c'è un gran bisogno. Ce n'è sempre
+                                        stato e ci sarà sempre questa
+                                        necessità. Ci deve essere sempre
+                                        qualcuno che dia l'esempio.
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Pietro:</strong> E lei ci
+                                        insegna ad essere d'esempio per noi
+                                        bersaglieri di nuova generazione...
+                                        vero Generale?
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Generale:</strong> No, no...
+                                        Questo non è... non mi picco di essere
+                                        d'esempio per nessuno. Certamente c'è
+                                        bisogno di figure che diano la...
+                                        siano... abbiano la possibilità di
+                                        essere seguite per il loro
+                                        comportamento e il loro modo di
+                                        condurre il rapporto anche con il
+                                        prossimo.
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Pietro:</strong> Eh ma nei
+                                        suoi interventi ai raduni lei ha
+                                        sempre citato quattro capisaldi
+                                        insostituibili: Patria, memoria,
+                                        amicizia e orgoglio cremisi. In che
+                                        modo il ricco programma culturale di
+                                        Vigevano 2027, che spazia dal
+                                        coinvolgimento delle scuole con il
+                                        concorso "Soldati di Pace" fino alla
+                                        mostra di cimeli al Castello Sforzesco,
+                                        incarna questi quattro valori?
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Generale:</strong> Io credo
+                                        che quello... la storia del nostro
+                                        Corpo e la specialità che
+                                        rappresentiamo sia la cosa più bella
+                                        che possa essere presentata per questa
+                                        esigenza. Perché abbiamo una storia in
+                                        cui abbiamo sempre dato tutto quello
+                                        che ci era possibile dare, senza
+                                        remore e sempre con grande
+                                        disponibilità.
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Pietro:</strong> Bene
+                                        Generale, un'ultima domanda rivolta ai
+                                        lettori del sito ufficiale
+                                        www.radunobersaglieri2027.com. Il
+                                        Raduno Nazionale 2027 vedrà confluire
+                                        a Vigevano bersaglieri di tutta
+                                        Italia. Qual è il suo personale invito
+                                        a tutte le sezioni d'Italia affinché
+                                        si preparino a far correre il proprio
+                                        cuore e le proprie fanfare nella
+                                        splendida cornice di Piazza Ducale?
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Generale:</strong> Io sono
+                                        convinto e sono certo che questa
+                                        spinta e questa iniziativa è sempre
+                                        nel cuore di tutti i bersaglieri. Non
+                                        per altro andiamo dicendo che
+                                        "bersagliere a vent'anni, bersagliere
+                                        tutta la vita". Però c'è
+                                        indubbiamente, in occasioni del
+                                        genere, la possibilità di vedere che
+                                        cosa significa l'amicizia, che cosa
+                                        significa la stima, che cosa significa
+                                        l'aver trovato in un ambiente che si
+                                        credeva — molto probabilmente quando
+                                        si è partiti da casa per fare il
+                                        servizio militare — che si credeva
+                                        completamente diverso da quello che
+                                        poi moltissimi hanno trovato, perché
+                                        la dimostrazione è la partecipazione
+                                        sempre foltissima di uomini che hanno
+                                        vissuto l'esperienza del militare in
+                                        modo positivo e che ha lasciato un
+                                        segno nel cuore.
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Pietro:</strong> Grazie
+                                        Generale di questa breve intervista.
+                                        Noi la aspettiamo qua a Vigevano dal
+                                        20, 21, 22 e 23 maggio 2027 a questo
+                                        splendido raduno. Noi ci troviamo
+                                        proprio in Piazza Ducale davanti al
+                                        Duomo oggi, che ci sarà un incontro
+                                        proprio con l'amministrazione
+                                        comunale. Grazie signor Generale, è
+                                        stato un piacere. Grazie!
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Generale:</strong> Grazie a
+                                        voi e, a Dio piacendo, ci sarò!
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Pietro:</strong> Arrivederci
+                                        Generale, grazie.
+                                    </p>
+                                    <p class="personalita-intervista-turno">
+                                        <strong>Generale:</strong> Arrivederci.
+                                    </p>
+                                </section>
+                            </div>
+                        </article>
+
+                        
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-bottom">
+                <p>
+                    &copy; 2026 Raduno Nazionale Bersaglieri 2027. Tutti i
+                    diritti riservati.
+                </p>
+            </div>
+        </footer>
+        <script src="js/script.js"></script>
+    </body>
+</html>

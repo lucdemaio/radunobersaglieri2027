@@ -1,0 +1,1697 @@
+<!doctype html>
+<html lang="it">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Programma - Raduno Nazionale Bersaglieri 2027</title>
+        <link rel="stylesheet" href="../css/styles.css" />
+        <link
+            rel="stylesheet"
+            href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+            integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+            crossorigin=""
+        />
+        <script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+        <script
+            src="https://files.bpcontent.cloud/2026/05/23/15/20260523153005-SQ76N0O8.js"
+            defer
+        ></script>
+        <style>
+            /* Nascondi il link "by Botpress" */
+            a[href*="botpress.com/?from=webchat"],
+            a[href*="botpress.com"] {
+                display: none !important;
+                visibility: hidden !important;
+                position: absolute !important;
+                left: -9999px !important;
+            }
+            /* Nascondi il paragrafo contenente il link */
+            p:has(a[href*="botpress.com"]) {
+                display: none !important;
+            }
+
+            .percorso-annuncio {
+                padding: 2rem 1rem;
+                margin-top: 100px;
+                background: rgba(196, 91, 62, 0.06);
+            }
+
+            .percorso-annuncio-card {
+                max-width: 1400px;
+                margin: 0 auto;
+                padding: 2.25rem;
+                background: var(--white);
+                border-top: 4px solid var(--primary-color);
+                border-radius: 16px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            }
+
+            .percorso-annuncio-testo {
+                max-width: 1000px;
+                margin: 0 auto 1.5rem;
+            }
+
+            .percorso-annuncio-card h2 {
+                margin-bottom: 1rem;
+                color: var(--dark-bg);
+            }
+
+            .percorso-annuncio-card p {
+                color: var(--text-light);
+                line-height: 1.8;
+            }
+
+            .percorso-annuncio-card img {
+                display: block;
+                width: 100%;
+                height: auto;
+                border-radius: 12px;
+                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+            }
+
+            .percorso-annuncio-immagine {
+                display: block;
+                color: var(--primary-color);
+                font-weight: 600;
+                text-align: center;
+                text-decoration: none;
+            }
+
+            .percorso-annuncio-immagine span {
+                display: block;
+                margin-top: 0.65rem;
+            }
+
+            .percorso-pdf-download {
+                margin: 1.25rem 0 0;
+                text-align: center;
+            }
+
+            .percorso-pdf-download a {
+                display: inline-block;
+                padding: 0.85rem 1.35rem;
+                border: 2px solid var(--primary-color);
+                border-radius: 999px;
+                color: var(--primary-color);
+                font-weight: 700;
+                text-decoration: none;
+                transition: var(--transition);
+            }
+
+            .percorso-pdf-download a:hover {
+                background: var(--primary-color);
+                color: var(--white);
+                transform: translateY(-2px);
+            }
+
+            .percorso-annuncio-statistiche {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 1rem;
+                margin: 1.5rem 0;
+            }
+
+            .percorso-annuncio-statistica {
+                padding: 1rem;
+                border-radius: 12px;
+                background: var(--light-bg);
+                text-align: center;
+            }
+
+            .percorso-annuncio-statistica strong {
+                display: block;
+                color: var(--primary-color);
+                font-size: 1.4rem;
+            }
+
+            .percorso-annuncio-statistica span {
+                color: var(--text-light);
+                font-size: 0.9rem;
+            }
+
+            .percorso-visita-virtuale {
+                margin-top: 1.5rem;
+                padding: 1.5rem;
+                border-radius: 12px;
+                background: linear-gradient(
+                    120deg,
+                    rgba(196, 91, 62, 0.1),
+                    rgba(44, 62, 80, 0.06)
+                );
+                text-align: center;
+            }
+
+            .percorso-visita-virtuale p {
+                margin-bottom: 1rem;
+            }
+
+            .percorso-visita-link {
+                display: inline-block;
+                padding: 0.9rem 1.4rem;
+                border-radius: 999px;
+                background: var(--primary-color);
+                color: var(--white);
+                font-weight: 700;
+                text-decoration: none;
+                transition: var(--transition);
+            }
+
+            .percorso-visita-link:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 20px rgba(196, 91, 62, 0.3);
+            }
+
+            .percorso-itinerario {
+                margin: 1.5rem 0 0;
+                padding: 1.25rem 1.5rem;
+                border-radius: 12px;
+                background: var(--light-bg);
+            }
+
+            .percorso-itinerario h3 {
+                margin-bottom: 0.6rem;
+                color: var(--dark-bg);
+                font-size: 1.05rem;
+            }
+
+            .percorso-itinerario p {
+                margin: 0;
+            }
+
+            .percorso-mappa {
+                margin-top: 2rem;
+                scroll-margin-top: 100px;
+            }
+
+            .percorso-mappa h3 {
+                margin-bottom: 0.4rem;
+                color: var(--dark-bg);
+            }
+
+            .percorso-mappa-descrizione,
+            .percorso-mappa-stato {
+                color: var(--text-light);
+                font-size: 0.92rem;
+            }
+
+            .percorso-visita-guidata {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(280px, 1fr);
+                gap: 1.5rem;
+                align-items: center;
+                margin: 1.25rem 0;
+                padding: 1.25rem;
+                border-radius: 12px;
+                background: var(--light-bg);
+                scroll-margin-top: 100px;
+            }
+
+            .percorso-visita-guidata h4 {
+                margin-bottom: 0.5rem;
+                color: var(--dark-bg);
+            }
+
+            .percorso-visita-guidata p {
+                margin-bottom: 0.9rem;
+                color: var(--text-light);
+                line-height: 1.65;
+            }
+
+            .percorso-visita-panorama {
+                display: block;
+                width: 100%;
+                min-height: 230px;
+                border: 0;
+                border-radius: 10px;
+                background: #e8eaed;
+            }
+
+            .percorso-visita-comandi {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.65rem;
+                align-items: center;
+            }
+
+            .percorso-visita-comandi button,
+            .percorso-visita-comandi a {
+                display: inline-block;
+                padding: 0.65rem 0.9rem;
+                border: 0;
+                border-radius: 999px;
+                background: var(--primary-color);
+                color: var(--white);
+                font: inherit;
+                font-size: 0.9rem;
+                font-weight: 700;
+                text-decoration: none;
+                cursor: pointer;
+            }
+
+            .percorso-visita-comandi button:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+
+            .percorso-visita-comandi .percorso-visita-openstreetmap {
+                background: var(--secondary-color);
+            }
+
+            .percorso-visita-comandi .percorso-visita-streetview {
+                background: #315b42;
+            }
+
+            .percorso-visita-counter {
+                color: var(--text-light);
+                font-size: 0.9rem;
+                font-weight: 700;
+            }
+
+            #percorso-map {
+                width: 100%;
+                height: 560px;
+                margin-top: 1rem;
+                border: 1px solid rgba(0, 0, 0, 0.12);
+                border-radius: 12px;
+                background: var(--light-bg);
+                z-index: 0;
+            }
+
+            .percorso-mappa-marker {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 2px solid var(--white);
+                border-radius: 50%;
+                background: var(--primary-color);
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+                color: var(--white);
+                font-size: 0.8rem;
+                font-weight: 700;
+            }
+
+            .percorso-mappa-marker-inizio,
+            .percorso-mappa-marker-arrivo {
+                background: var(--dark-bg);
+            }
+
+            .percorso-mappa-attribuzione {
+                margin-top: 0.5rem;
+                color: var(--text-light);
+                font-size: 0.82rem;
+            }
+
+            .percorso-tabella-itinerario {
+                margin-top: 1.5rem;
+                overflow-x: auto;
+                border: 1px solid rgba(0, 0, 0, 0.1);
+                border-radius: 12px;
+                background: var(--white);
+            }
+
+            .percorso-tabella-itinerario table {
+                width: 100%;
+                border-collapse: collapse;
+                text-align: left;
+            }
+
+            .percorso-tabella-itinerario caption {
+                padding: 1rem 1.1rem;
+                color: var(--dark-bg);
+                font-size: 1.05rem;
+                font-weight: 700;
+                text-align: left;
+            }
+
+            .percorso-tabella-itinerario th,
+            .percorso-tabella-itinerario td {
+                padding: 0.8rem 1.1rem;
+                border-top: 1px solid rgba(0, 0, 0, 0.08);
+            }
+
+            .percorso-tabella-itinerario thead th {
+                background: var(--light-bg);
+                color: var(--dark-bg);
+            }
+
+            .percorso-tabella-itinerario td:first-child {
+                width: 5rem;
+                color: var(--primary-color);
+                font-weight: 700;
+            }
+
+            @media (max-width: 700px) {
+                .percorso-annuncio-card {
+                    padding: 1.1rem;
+                }
+
+                #percorso-map {
+                    height: 420px;
+                }
+
+                .percorso-visita-guidata {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a
+                    href="https://www.assobersaglieri.it"
+                    class="nav-logo"
+                    style="text-decoration: none"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <img
+                        src="../logo/Logo ANB Ufficiale.png"
+                        alt="Raduno Nazionale Bersaglieri 2027"
+                        style="height: 80px"
+                    />
+                </a>
+                <button
+                    class="mobile-menu-toggle"
+                    id="mobileMenuBtn"
+                    aria-label="Toggle menu"
+                    aria-expanded="false"
+                >
+                    ☰
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="../personalita.html">Personalità</a></li>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="about.html">Chi Siamo</a></li>
+                    <li><a href="program.html">Programma</a></li>
+                    <li><a href="raduni-storici.html">Raduni Storici</a></li>
+                    <li><a href="fanfare.html">Fanfare</a></li>
+                    <li><a href="gallery.php">Galleria</a></li>
+                    <li>
+                        <a href="itinerari.html"
+                            >Itinerari e punti di interesse</a
+                        >
+                    </li>
+                    <li><a href="rassegnastampa.html">Rassegna Stampa</a></li>
+                    <li><a href="comitato-organizzatore.html">Comitato organizzatore</a></li>
+                    <li><a href="contact.html">Contatti</a></li>
+                    <li>
+                        <a href="../app radunobersaglieri2027.apk" class="app-logo-link" data-app-logo="../logo/logo mauro trasparente.png" aria-label="Scarica l'app ufficiale del Raduno Bersaglieri 2027">
+                            <img src="../logo/logo mauro trasparente.png" alt="App Raduno Bersaglieri 2027" />
+                        </a>
+                    </li>
+                    <li>
+                        <a 
+                            href="https://www.facebook.com/profile.php?id=61591016851486" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="facebook-link"
+                            aria-label="Seguici su Facebook"
+                        >
+                            <svg class="facebook-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a 
+                            href="https://www.instagram.com/vigevano2027/" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="instagram-link"
+                            aria-label="Seguici su Instagram"
+                        >
+                            <svg class="instagram-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                    </li>
+                </ul>
+                <a href="https://www.assobersaglieri.it" class="nav-logo nav-logo-right" target="_blank" rel="noopener noreferrer" aria-label="Associazione Nazionale Bersaglieri">
+                    <img src="../logo/Logo ANB Ufficiale.png" alt="Logo ANB Ufficiale" />
+                </a>
+            </div>
+        </nav>
+
+        <section class="percorso-annuncio" aria-labelledby="percorso-annuncio-title">
+            <article class="percorso-annuncio-card">
+                <div class="percorso-annuncio-testo">
+                    <h2 id="percorso-annuncio-title">
+                        Vigevano 2027 – Presentato il percorso della sfilata
+                    </h2>
+                    <p>
+                        Un altro importante tassello si aggiunge al percorso
+                        organizzativo del <strong>Raduno Nazionale Bersaglieri
+                        2027</strong>.
+                    </p>
+                    <p>
+                        Nel corso della riunione operativa svoltasi oggi nella
+                        Sala Consiliare del Comune di Vigevano, è stato
+                        presentato ufficialmente <strong>il percorso
+                        definitivo della grande sfilata nazionale</strong>,
+                        in programma nella mattinata di
+                        <strong>domenica 23 maggio 2027</strong>.
+                    </p>
+                    <div class="percorso-annuncio-statistiche" aria-label="Dati principali del percorso">
+                        <div class="percorso-annuncio-statistica">
+                            <strong>3,3 km</strong>
+                            <span>Lunghezza del percorso</span>
+                        </div>
+                        <div class="percorso-annuncio-statistica">
+                            <strong>23 maggio 2027</strong>
+                            <span>Sfilata nazionale</span>
+                        </div>
+                        <div class="percorso-annuncio-statistica">
+                            <strong>Vigevano</strong>
+                            <span>Dalla stazione alle tribune</span>
+                        </div>
+                    </div>
+                    <div class="percorso-itinerario">
+                        <h3>Il tracciato della sfilata</h3>
+                        <p>
+                            Ammassamento nel parcheggio della stazione in
+                            <strong>Viale Giuseppe Mazzini</strong>; quindi
+                            <strong>Viale Leonardo da Vinci</strong>,
+                            <strong>Corso Milano</strong>,
+                            <strong>Corso Vittorio Emanuele II</strong>,
+                            <strong>Piazza Ducale</strong>,
+                            <strong>Via Giorgio Silva</strong>,
+                            <strong>Via Cesarea</strong>,
+                            al termine della quale si svolta a sinistra su
+                            <strong>Corso Cavour</strong>,
+                            <strong>Corso Giuseppe Garibaldi</strong>,
+                            <strong>Via Anita Garibaldi</strong>,
+                            <strong>Piazza Alessandro Volta</strong> e
+                            <strong>Viale Alessandro Manzoni</strong>.
+                            L'arrivo è poco prima dell'incrocio con
+                            <strong>Viale Francesco II Sforza</strong>, vicino
+                            al Palazzo delle Esposizioni, dove saranno
+                            allestite le tribune.
+                        </p>
+                    </div>
+                    <div class="percorso-visita-virtuale">
+                        <p>
+                            <strong>Vivi il percorso in anteprima:</strong>
+                            apri la mappa interattiva basata su OpenStreetMap
+                            e segui tutte le tappe della sfilata.
+                        </p>
+                        <a
+                            class="percorso-visita-link"
+                            href="#percorso-mappa"
+                        >
+                            Fai una visita virtuale al percorso
+                        </a>
+                    </div>
+                </div>
+                <a
+                    class="percorso-annuncio-immagine"
+                    href="../immagini/percorso.jpg"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Apri la mappa del percorso della sfilata a dimensione intera"
+                >
+                    <img
+                        src="../immagini/percorso.jpg"
+                        alt="Mappa del percorso della sfilata del Raduno Nazionale Bersaglieri 2027 a Vigevano"
+                        loading="lazy"
+                    />
+                    <span>Seleziona la mappa per ingrandirla</span>
+                </a>
+                <p class="percorso-pdf-download">
+                    <a
+                        href="../percorso-sfilata-vigevano-2027.pdf"
+                        download="percorso-sfilata-vigevano-2027.pdf"
+                    >
+                        Scarica il percorso in PDF
+                    </a>
+                </p>
+                <section
+                    class="percorso-mappa"
+                    id="percorso-mappa"
+                    aria-labelledby="percorso-mappa-title"
+                >
+                    <h3 id="percorso-mappa-title">
+                        Esplora il percorso sulla mappa interattiva
+                    </h3>
+                    <p class="percorso-mappa-descrizione">
+                        Tracciato pedonale ricostruito su cartografia
+                        OpenStreetMap seguendo le vie e le tappe indicate.
+                        Seleziona un punto numerato per aprire la visita
+                        guidata della tappa.
+                    </p>
+                    <div
+                        class="percorso-visita-guidata"
+                        id="visita-guidata"
+                        aria-labelledby="visita-guidata-title"
+                    >
+                        <div>
+                            <h4 id="visita-guidata-title">
+                                Visita virtuale, tappa dopo tappa
+                            </h4>
+                            <p id="visita-guidata-descrizione" aria-live="polite">
+                                Usa le frecce per percorrere l'itinerario e
+                                aprire i panorami stradali disponibili nel
+                                punto selezionato. Le immagini Street View sono
+                                fornite da Google Maps e la copertura può
+                                variare.
+                            </p>
+                            <div class="percorso-visita-comandi">
+                                <button
+                                    type="button"
+                                    id="visita-guidata-indietro"
+                                    aria-label="Vai alla tappa precedente"
+                                >
+                                    &larr; Precedente
+                                </button>
+                                <span
+                                    class="percorso-visita-counter"
+                                    id="visita-guidata-contatore"
+                                    aria-live="polite"
+                                >
+                                    Tappa 1 di 13
+                                </span>
+                                <button
+                                    type="button"
+                                    id="visita-guidata-avanti"
+                                    aria-label="Vai alla tappa successiva"
+                                >
+                                    Successiva &rarr;
+                                </button>
+                                <a
+                                    class="percorso-visita-streetview"
+                                    id="visita-guidata-streetview"
+                                    href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=45.3149254,8.8628876"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    Apri Street View
+                                </a>
+                            </div>
+                        </div>
+                        <iframe
+                            class="percorso-visita-panorama"
+                            id="visita-guidata-panorama"
+                            title="Panorama stradale Google Maps della tappa selezionata"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            allowfullscreen
+                        ></iframe>
+                    </div>
+                    <div
+                        id="percorso-map"
+                        role="region"
+                        aria-label="Mappa interattiva del percorso della sfilata"
+                    ></div>
+                    <p
+                        class="percorso-mappa-stato"
+                        id="percorso-map-status"
+                        role="status"
+                        aria-live="polite"
+                    >
+                        Caricamento della mappa interattiva...
+                    </p>
+                    <p class="percorso-mappa-attribuzione">
+                        Cartografia ©
+                        <a
+                            href="https://www.openstreetmap.org/copyright"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            OpenStreetMap contributors
+                        </a>.
+                        Lunghezza indicativa della traccia: circa 3,3 km.
+                    </p>
+                    <div class="percorso-tabella-itinerario">
+                        <table>
+                            <caption>
+                                Itinerario della sfilata
+                            </caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Tappa</th>
+                                    <th scope="col">Percorso</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>
+                                        Ammassamento – parcheggio della
+                                        stazione, Viale Giuseppe Mazzini
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>Viale Leonardo da Vinci</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>Corso Milano</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>Corso Vittorio Emanuele II</td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>Piazza Ducale</td>
+                                </tr>
+                                <tr>
+                                    <td>6</td>
+                                    <td>Via Giorgio Silva</td>
+                                </tr>
+                                <tr>
+                                    <td>7</td>
+                                    <td>Via Cesarea</td>
+                                </tr>
+                                <tr>
+                                    <td>8</td>
+                                    <td>Svolta a sinistra su Corso Cavour</td>
+                                </tr>
+                                <tr>
+                                    <td>9</td>
+                                    <td>Corso Giuseppe Garibaldi</td>
+                                </tr>
+                                <tr>
+                                    <td>10</td>
+                                    <td>Via Anita Garibaldi</td>
+                                </tr>
+                                <tr>
+                                    <td>11</td>
+                                    <td>Piazza Alessandro Volta</td>
+                                </tr>
+                                <tr>
+                                    <td>12</td>
+                                    <td>Viale Alessandro Manzoni</td>
+                                </tr>
+                                <tr>
+                                    <td>13</td>
+                                    <td>
+                                        Arrivo prima dell'incrocio con Viale
+                                        Francesco II Sforza, zona Palazzo
+                                        delle Esposizioni
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </article>
+        </section>
+
+        <!-- Hero Section -->
+        <section class="hero" style="min-height: 50vh">
+            <div class="particles"></div>
+            <div class="hero-content" style="grid-template-columns: 1fr">
+                <div class="hero-text" style="text-align: center">
+                    <h1 class="hero-title">Programma Provvisorio</h1>
+                    <p class="hero-subtitle">20-23 Maggio 2027 - Vigevano</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Program Content -->
+        <section class="timeline program-timeline">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Le Giornate del Raduno</h2>
+                    <div class="divider"></div>
+                </div>
+
+                <div class="timeline-wrapper">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>🎖️ Giovedì 20 maggio</h4>
+                            <ul>
+                                <li><strong>Alzabandiera</strong> (luogo da definire).</li>
+                                <li><strong>Deposizione</strong> di una corona ai Caduti.</li>
+                                <li><strong>Premiazione</strong> delle scuole partecipanti al concorso “I Bersaglieri: Soldati di Pace” (Sala Consigliare).</li>
+                                <li><strong>Consegna</strong> degli attestati ai commercianti aderenti al Concorso “Vetrine Cremisi”.</li>
+                                <li><strong>Inaugurazione</strong> del Villaggio del Bersagliere in Piazza Castello, con stand enogastronomici, prodotti tipici e articoli promozionali.</li>
+                                <li><strong>Spettacolo</strong> serale presso il Villaggio del Bersagliere.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>🎺 Venerdì 21 maggio</h4>
+                            <ul>
+                                <li><strong>Inaugurazione</strong> della Mostra dei Cimeli Storici dei Bersaglieri presso il Castello Sforzesco.</li>
+                                <li><strong>Visite</strong> guidate al Castello in collaborazione con l’Azienda Turistica locale.</li>
+                                <li><strong>Arrivo</strong> del Medagliere Nazionale e consegna al Sindaco.</li>
+                                <li><strong>Concerto</strong> Fanfare d’Onore.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>🏛️ Sabato 22 maggio</h4>
+                            <ul>
+                                <li><strong>Santa Messa</strong> in Duomo dedicata ai Bersaglieri caduti in tempo di guerra e di pace.</li>
+                                <li><strong>Esibizione</strong> della Fanfara a fine celebrazione.</li>
+                                <li><strong>Saggio</strong> ginnico presso lo Stadio Comunale.</li>
+                                <li><strong>Sfilata</strong> serale delle Fanfare per le vie cittadine con concertone finale in Piazza Ducale.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item highlight">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>⭐ Domenica 23 maggio (percorso da confermare)</h4>
+                            <ul>
+                                <li><strong>Ammassamento</strong> dei partecipanti dalle ore 8:00 in luogo da definire.</li>
+                                <li><strong>Cerimonia</strong> militare con onori alle autorità intervenute.</li>
+                                <li><strong>Inizio</strong> della sfilata alle ore 10.00.</li>
+                                <li><strong>Deflusso</strong> dello sfilamento e chiusura ore 13.00.</li>
+                                <li><strong>Ammaina</strong> bandiera.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Info Section -->
+        <section class="about">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Informazioni Pratiche</h2>
+                    <div class="divider"></div>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-card">
+                        <div class="card-icon">📍</div>
+                        <h3>Luogo Principale</h3>
+                        <p>
+                            <strong>Vigevano</strong> - Provincia di Pavia,
+                            Lombardia. Città ricca di storia e tradizioni,
+                            perfetta per ospitare questo evento di portata
+                            nazionale.
+                        </p>
+                    </div>
+                    <div class="about-card">
+                        <div class="card-icon">📅</div>
+                        <h3>Periodo</h3>
+                        <p>
+                            <strong
+                                >da giovedì 20 maggio a domenica 23
+                                maggio</strong
+                            >
+                        </p>
+                    </div>
+                    <div class="about-card">
+                        <div class="card-icon">🚗</div>
+                        <h3>Logistica</h3>
+                        <p>
+                            Parcheggi disponibili, trasporto pubblico
+                            potenziato, percorsi accessibili per persone
+                            disabili. Info dettagliate prossimamente.
+                        </p>
+                    </div>
+                    <div class="about-card">
+                        <div class="card-icon">🏨</div>
+                        <h3>Alloggi</h3>
+                        <p>
+                            Convenzioni con hotel locali e strutture
+                            convenzionate. Elenco strutture e prenotazioni:
+                            contattare la segreteria organizzativa.
+                        </p>
+                    </div>
+                    <div class="about-card">
+                        <div class="card-icon">👥</div>
+                        <h3>Partecipanti Attesi</h3>
+                        <p>
+                            molti Bersaglieri e simpatizzanti provenienti da
+                            tutta Italia. Un evento di straordinaria portata e
+                            significato nazionale.
+                        </p>
+                    </div>
+                    <div class="about-card">
+                        <div class="card-icon">📞</div>
+                        <h3>Info</h3>
+                        <p>contattare info@radunobersaglieri2027.com</p>
+                    </div>
+                </div>
+
+                <div
+                    style="
+                        background: linear-gradient(
+                            135deg,
+                            rgba(39, 174, 96, 0.1),
+                            rgba(46, 204, 113, 0.1)
+                        );
+                        padding: 2rem;
+                        border-radius: 15px;
+                        margin-top: 3rem;
+                        border-left: 5px solid var(--accent-color);
+                    "
+                >
+                    <h3
+                        style="
+                            color: var(--accent-color);
+                            font-size: 1.5rem;
+                            margin-bottom: 1rem;
+                        "
+                    >
+                        ✅ Come Partecipare
+                    </h3>
+                    <ol
+                        style="
+                            font-size: 1.05rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                            margin-left: 1.5rem;
+                        "
+                    >
+                        <li>
+                            <strong>Per Cittadini:</strong> Non è necessaria
+                            iscrizione. Accesso libero alle piazze per assistere
+                            agli eventi
+                        </li>
+                        <li>
+                            <strong>Per Media:</strong> Richiesta di
+                            accreditamento presso:
+                            press@radunobersaglieri2027.com
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vigevano History Section -->
+        <section class="about">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Vigevano: La Bellezza Storica che Ospita il Raduno</h2>
+                    <div class="divider"></div>
+                    <p
+                        style="
+                            color: var(--text-light);
+                            font-size: 1.05rem;
+                            margin-top: 1rem;
+                            max-width: 700px;
+                            margin-left: auto;
+                            margin-right: auto;
+                        "
+                    >
+                        Vigevano non è solo la sede del Raduno 2027, è una città
+                        ricca di storia, architettura e tradizioni che rendono
+                        questo evento ancora più significativo.
+                    </p>
+                </div>
+
+                <div
+                    style="
+                        display: grid;
+                        grid-template-columns: repeat(
+                            auto-fit,
+                            minmax(300px, 1fr)
+                        );
+                        gap: 2rem;
+                        margin: 3rem 0;
+                    "
+                >
+                    <div
+                        style="
+                            background: white;
+                            padding: 2rem;
+                            border-radius: 15px;
+                            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+                            border-top: 4px solid var(--primary-color);
+                        "
+                    >
+                        <h3
+                            style="
+                                color: var(--primary-color);
+                                font-size: 1.3rem;
+                                margin-bottom: 1rem;
+                            "
+                        >
+                            🏛️ Piazza Ducale - La Sinfonia Architettonica
+                        </h3>
+                        <p
+                            style="
+                                font-size: 1rem;
+                                line-height: 1.8;
+                                color: var(--text-light);
+                                margin-bottom: 1rem;
+                            "
+                        >
+                            "Una sinfonia musicale su quattro lati" - così la
+                            definì il maestro Arturo Toscanini. La Piazza Ducale
+                            di Vigevano, creata per volere di Ludovico il Moro,
+                            è considerata una delle più belle piazze d'Italia.
+                            Con i suoi 134 metri di lunghezza e 48 di larghezza,
+                            questo capolavoro quattrocentesco del Bramante e
+                            Leonardo da Vinci rappresenta l'eleganza e l'armonia
+                            rinascimentale.
+                        </p>
+                        <p
+                            style="
+                                font-size: 1rem;
+                                line-height: 1.8;
+                                color: var(--text-light);
+                            "
+                        >
+                            Durante il Raduno 2027, la Piazza Ducale sarà il
+                            palcoscenico principale per le cerimonie ufficiali,
+                            le fanfare e i momenti di maggior solennità
+                            dell'evento.
+                        </p>
+                    </div>
+
+                    <div
+                        style="
+                            background: white;
+                            padding: 2rem;
+                            border-radius: 15px;
+                            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+                            border-top: 4px solid var(--primary-color);
+                        "
+                    >
+                        <h3
+                            style="
+                                color: var(--primary-color);
+                                font-size: 1.3rem;
+                                margin-bottom: 1rem;
+                            "
+                        >
+                            🗼 La Torre del Bramante - Symbol di Vigevano
+                        </h3>
+                        <p
+                            style="
+                                font-size: 1rem;
+                                line-height: 1.8;
+                                color: var(--text-light);
+                                margin-bottom: 1rem;
+                            "
+                        >
+                            Costruita nel 1198 e trasformata nel suo aspetto
+                            attuale dal genio di Donato Bramante, la Torre del
+                            Bramante sorge sul punto più alto della città.
+                            Questo simbolo storico di Vigevano offre una vista
+                            panoramica completa sulla piazza, sul castello e
+                            sull'intera città.
+                        </p>
+                        <p
+                            style="
+                                font-size: 1rem;
+                                line-height: 1.8;
+                                color: var(--text-light);
+                            "
+                        >
+                            Durante il Raduno, la Torre sarà uno dei punti di
+                            osservazione privilegiati per seguire la Grande
+                            Sfilata domenicale: un vantaggio unico per chi vuole
+                            ammirare lo spettacolo da una prospettiva
+                            straordinaria.
+                        </p>
+                    </div>
+
+                    <div
+                        style="
+                            background: white;
+                            padding: 2rem;
+                            border-radius: 15px;
+                            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+                            border-top: 4px solid var(--primary-color);
+                        "
+                    >
+                        <h3
+                            style="
+                                color: var(--primary-color);
+                                font-size: 1.3rem;
+                                margin-bottom: 1rem;
+                            "
+                        >
+                            🏰 Castello Sforzesco - Una Fortezza Straordinaria
+                        </h3>
+                        <p
+                            style="
+                                font-size: 1rem;
+                                line-height: 1.8;
+                                color: var(--text-light);
+                                margin-bottom: 1rem;
+                            "
+                        >
+                            Tra le più grandi fortificazioni d'Europa, il
+                            Castello Sforzesco si estende su oltre 70 mila metri
+                            quadri di superficie. Costruito tra il 1344 e la
+                            fine del '400 per volere di Ludovico il Moro e
+                            rimodellato da Bramante, il castello rappresenta la
+                            magnificenza del potere rinascimentale.
+                        </p>
+                        <p
+                            style="
+                                font-size: 1rem;
+                                line-height: 1.8;
+                                color: var(--text-light);
+                            "
+                        >
+                            La sua architettura grandiosa farà da sfondo
+                            affascinante alle attività del Raduno, creando
+                            un'atmosfera di grande solennità e grandiosità.
+                        </p>
+                    </div>
+
+                    <div
+                        style="
+                            background: white;
+                            padding: 2rem;
+                            border-radius: 15px;
+                            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+                            border-top: 4px solid var(--primary-color);
+                        "
+                    >
+                        <h3
+                            style="
+                                color: var(--primary-color);
+                                font-size: 1.3rem;
+                                margin-bottom: 1rem;
+                            "
+                        >
+                            👞 Vigevano: La Città della Calzatura
+                        </h3>
+                        <p
+                            style="
+                                font-size: 1rem;
+                                line-height: 1.8;
+                                color: var(--text-light);
+                                margin-bottom: 1rem;
+                            "
+                        >
+                            Vigevano è conosciuta in tutto il mondo come uno dei
+                            principali centri della produzione calzaturiera
+                            italiana. Il Museo Internazionale della Calzatura,
+                            ubicato all'interno del Castello Sforzesco, espone
+                            capolavori di questo accessorio che hanno fatto la
+                            storia dal Rinascimento agli anni '70 del XX secolo.
+                        </p>
+                        <p
+                            style="
+                                font-size: 1rem;
+                                line-height: 1.8;
+                                color: var(--text-light);
+                            "
+                        >
+                            Una tradizione di eccellenza che risuona
+                            perfettamente con i valori di qualità e precisione
+                            che i Bersaglieri rappresentano.
+                        </p>
+                    </div>
+
+                    <div
+                        style="
+                            background: white;
+                            padding: 2rem;
+                            border-radius: 15px;
+                            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+                            border-top: 4px solid var(--primary-color);
+                        "
+                    >
+                        <h3
+                            style="
+                                color: var(--primary-color);
+                                font-size: 1.3rem;
+                                margin-bottom: 1rem;
+                            "
+                        >
+                            🎨 Leonardo da Vinci a Vigevano
+                        </h3>
+                        <p
+                            style="
+                                font-size: 1rem;
+                                line-height: 1.8;
+                                color: var(--text-light);
+                                margin-bottom: 1rem;
+                            "
+                        >
+                            Vigevano ospita il Museo della Leonardiana, dedicato
+                            alla vita e alle opere di Leonardo da Vinci, che
+                            trascorse diversi anni di vita in questa zona. Il
+                            genio rinascimentale contribuì personalmente ai
+                            progetti della Piazza Ducale, lasciando il segno del
+                            suo ingegno su questa città straordinaria.
+                        </p>
+                        <p
+                            style="
+                                font-size: 1rem;
+                                line-height: 1.8;
+                                color: var(--text-light);
+                            "
+                        >
+                            Un luogo dove il genio artistico e la tradizione
+                            militare si incontrano perfettamente.
+                        </p>
+                    </div>
+
+                    <div
+                        style="
+                            background: linear-gradient(
+                                135deg,
+                                rgba(196, 91, 62, 0.1),
+                                rgba(255, 107, 107, 0.1)
+                            );
+                            padding: 2rem;
+                            border-radius: 15px;
+                            border-left: 4px solid var(--primary-color);
+                        "
+                    >
+                        <h3
+                            style="
+                                color: var(--primary-color);
+                                font-size: 1.3rem;
+                                margin-bottom: 1rem;
+                            "
+                        >
+                            📚 Leggende e Storie di Vigevano
+                        </h3>
+                        <p
+                            style="
+                                font-size: 1rem;
+                                line-height: 1.8;
+                                color: var(--text-light);
+                                margin-bottom: 1rem;
+                            "
+                        >
+                            <strong>Il Cavallo Bianco di Ludovico:</strong> La
+                            leggenda narra che il cavallo prediletto di Ludovico
+                            il Moro galoppò nella piazza dopo la sconfitta del
+                            duca, cercando disperatamente il suo padrone, finché
+                            non svanì misteriosamente nel sottosuolo.
+                        </p>
+                        <p
+                            style="
+                                font-size: 1rem;
+                                line-height: 1.8;
+                                color: var(--text-light);
+                            "
+                        >
+                            <strong>San Bernardo e il Diavolo:</strong> Una
+                            festa popolare ricorda come San Bernardo di
+                            Chiaravalle usò il diavolo stesso come ruota per la
+                            sua carrozza per raggiungere Vigevano e predicare.
+                            Un simbolo di vittoria della virtù sulla tentazione.
+                        </p>
+                        <p
+                            style="
+                                font-size: 1rem;
+                                line-height: 1.8;
+                                color: var(--text-light);
+                            "
+                        >
+                            Queste leggende aggiungono fascino e profondità
+                            storica al luogo che ospiterà il nostro Raduno.
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    style="
+                        background: white;
+                        padding: 2rem;
+                        border-radius: 15px;
+                        margin-top: 2rem;
+                        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+                        border-top: 4px solid var(--primary-color);
+                    "
+                >
+                    <h3
+                        style="
+                            color: var(--primary-color);
+                            font-size: 1.3rem;
+                            margin-bottom: 1rem;
+                        "
+                    >
+                        🍺 Una curiosità: la birra Peroni nacque a Vigevano
+                    </h3>
+                    <img
+                        src="../immagini/birra-peroni-vigevano-1846.png"
+                        alt="Illustrazione storica della birra Peroni nata a Vigevano nel 1846"
+                        loading="lazy"
+                        style="
+                            width: 100%;
+                            height: auto;
+                            border-radius: 10px;
+                            margin-bottom: 1rem;
+                        "
+                    />
+                    <p
+                        style="
+                            font-size: 1rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                        "
+                    >
+                        Una curiosità poco nota lega Vigevano a uno dei
+                        marchi italiani più conosciuti: la sua storia cominciò
+                        qui nel <strong>1846</strong>, quando Francesco Peroni,
+                        imprenditore originario di Galliate, avviò a Vigevano
+                        una fabbrica di birra. L'Italia non era ancora unita e
+                        la città faceva parte del Regno di Sardegna; in un
+                        periodo in cui sulle tavole prevaleva il vino, la birra
+                        era una bevanda ancora poco comune.
+                    </p>
+                    <p
+                        style="
+                            font-size: 1rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                            margin-top: 1rem;
+                        "
+                    >
+                        Il primo stabilimento si trovava in contrada Rocca
+                        Nuova, dove Peroni aveva anche la propria abitazione e
+                        una birreria aperta ai cittadini: qui si poteva
+                        assaggiare direttamente la sua produzione. Una
+                        testimonianza dell'Archivio storico comunale del 1846
+                        lo ricorda come «fabbricante di birra».
+                    </p>
+                    <p
+                        style="
+                            font-size: 1rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                            margin-top: 1rem;
+                        "
+                    >
+                        L'attività crebbe e nel <strong>1864</strong> Francesco
+                        aprì un secondo stabilimento a Roma, affidandone poi la
+                        gestione al figlio Giovanni, nato proprio a Vigevano
+                        nel 1848. La sede romana contribuì all'espansione
+                        dell'impresa, mentre la produzione nella città ducale
+                        proseguì fino al <strong>1896</strong>. Francesco
+                        Peroni, scomparso a Vigevano nel 1894, non vide
+                        completarsi il percorso che avrebbe trasformato la sua
+                        iniziativa in un marchio nazionale.
+                    </p>
+                    <p
+                        style="
+                            font-size: 1rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                            margin-top: 1rem;
+                        "
+                    >
+                        Così, prima di arrivare sulle tavole di tutta Italia e
+                        farsi conoscere anche all'estero, la storia della
+                        Peroni ebbe inizio tra le strade di Vigevano: una
+                        piccola impresa locale che divenne parte della storia
+                        industriale della Lomellina.
+                    </p>
+                </div>
+
+                <!-- Gastronomia -->
+                <div
+                    style="
+                        background: white;
+                        padding: 2rem;
+                        border-radius: 15px;
+                        margin-top: 2rem;
+                        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+                        border-left: 5px solid var(--accent-color);
+                    "
+                >
+                    <h3
+                        style="
+                            color: var(--primary-color);
+                            font-size: 1.3rem;
+                            margin-bottom: 1rem;
+                        "
+                    >
+                        🍽️ La Gastronomia di Vigevano e dell'Oltrepò
+                    </h3>
+                    <p
+                        style="
+                            font-size: 1rem;
+                            line-height: 1.8;
+                            color: var(--text-light);
+                            margin-bottom: 1rem;
+                        "
+                    >
+                        Vigevano e la provincia di Pavia offrono specialità
+                        culinarie straordinarie. Scopri le eccellenze locali
+                        durante la tua partecipazione al Raduno:
+                    </p>
+                    <div
+                        style="
+                            display: grid;
+                            grid-template-columns: repeat(
+                                auto-fit,
+                                minmax(200px, 1fr)
+                            );
+                            gap: 1rem;
+                        "
+                    >
+                        <div
+                            style="
+                                background: rgba(196, 91, 62, 0.05);
+                                padding: 1rem;
+                                border-radius: 8px;
+                            "
+                        >
+                            <p>
+                                <strong>🦆 Patè e Salame d'Oca</strong
+                                ><br />Eccellenze gastronomiche uniche del
+                                territorio, ideali per assaporare l'autenticità
+                                locale.
+                            </p>
+                        </div>
+                        <div
+                            style="
+                                background: rgba(196, 91, 62, 0.05);
+                                padding: 1rem;
+                                border-radius: 8px;
+                            "
+                        >
+                            <p>
+                                <strong>🍚 Risotti e Minestre di Riso</strong
+                                ><br />Protagonisti assoluti della cucina
+                                pavese, dove il riso della Lomellina regna
+                                sovrano.
+                            </p>
+                        </div>
+                        <div
+                            style="
+                                background: rgba(196, 91, 62, 0.05);
+                                padding: 1rem;
+                                border-radius: 8px;
+                            "
+                        >
+                            <p>
+                                <strong>🍷 Vini dell'Oltrepò</strong><br />Una
+                                tradizione vitivinicola rinomata che accompagna
+                                i piatti tipici con eleganza.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>Non Perdere l'Evento</h2>
+                <p>
+                    Scopri tutti i dettagli e i contatti per la tua
+                    partecipazione.
+                </p>
+                <div class="cta-buttons">
+                    <a href="contact.html" class="btn-primary"
+                        >Contattaci per Info</a
+                    >
+                    <a href="../index.html" class="btn-secondary"
+                        >Torna alla Home</a
+                    >
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Raduno Nazionale Bersaglieri 2027</h4>
+                    <p>Vigevano - Maggio 2027</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Link Utili</h4>
+                    <ul>
+                        <li><a href="about.html">Chi Siamo</a></li>
+                        <li><a href="program.html">Programma</a></li>
+                        <li><a href="fanfare.html">Fanfare</a></li>
+                        <li><a href="gallery.php">Galleria</a></li>
+                        <li><a href="contact.html">Contatti</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contatti</h4>
+                    <p>
+                        Email:
+                        <a
+                            href="mailto:info@radunobersaglieri2027.com"
+                            style="
+                                color: var(--primary-color);
+                                text-decoration: none;
+                            "
+                            >info@radunobersaglieri2027.com</a
+                        >
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>
+                    &copy; 2026 Raduno Nazionale Bersaglieri 2027. Tutti i
+                    diritti riservati.
+                </p>
+            </div>
+        </footer>
+
+        <script src="../js/script.js"></script>
+        <script src="../js/hide-botpress-branding.js"></script>
+        <!-- Photo Credit Footer -->
+        <footer
+            style="
+                text-align: center;
+                padding: 2rem 1rem;
+                background-color: #f5f5f5;
+                border-top: 1px solid #ddd;
+                margin-top: 3rem;
+            "
+        >
+            <p style="margin: 0; color: #666; font-size: 0.9rem">
+                <a
+                    href="https://www.paesaggioitaliano.eu/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style="color: #0066cc; text-decoration: none"
+                    >Foto di Vigevano concesse da Leonardo Bellotti</a
+                >
+            </p>
+        </footer>
+        <script
+            src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+            crossorigin=""
+        ></script>
+        <script>
+            (() => {
+                const mapElement = document.getElementById("percorso-map");
+                const statusElement = document.getElementById(
+                    "percorso-map-status",
+                );
+                const tourDescription = document.getElementById(
+                    "visita-guidata-descrizione",
+                );
+                const tourCounter = document.getElementById(
+                    "visita-guidata-contatore",
+                );
+                const tourPanorama = document.getElementById(
+                    "visita-guidata-panorama",
+                );
+                const tourStreetView = document.getElementById(
+                    "visita-guidata-streetview",
+                );
+                const tourPrevious = document.getElementById(
+                    "visita-guidata-indietro",
+                );
+                const tourNext = document.getElementById(
+                    "visita-guidata-avanti",
+                );
+
+                if (!mapElement || !statusElement) {
+                    return;
+                }
+
+                const routePoints = [
+                    [8.8628876, 45.3149254],
+                    [8.8639296, 45.3182049],
+                    [8.864496, 45.321311],
+                    [8.8597476, 45.320223],
+                    [8.8579667, 45.3172376],
+                    [8.8573466, 45.3181534],
+                    [8.8564855, 45.31939],
+                    [8.855814, 45.320061],
+                    [8.853343, 45.3176431],
+                    [8.8524316, 45.3160375],
+                    [8.8521413, 45.3149117],
+                    [8.8507315, 45.315679],
+                    [8.85067, 45.31586],
+                ];
+                const routeLabels = [
+                    "Ammassamento - parcheggio della stazione, Viale Giuseppe Mazzini",
+                    "Viale Leonardo da Vinci",
+                    "Corso Milano",
+                    "Corso Vittorio Emanuele II",
+                    "Piazza Ducale",
+                    "Via Giorgio Silva",
+                    "Via Cesarea",
+                    "Svolta a sinistra su Corso Cavour",
+                    "Corso Giuseppe Garibaldi",
+                    "Via Anita Garibaldi",
+                    "Piazza Alessandro Volta",
+                    "Viale Alessandro Manzoni",
+                    "Arrivo - prima dell'incrocio con Viale Francesco II Sforza, zona Palazzo delle Esposizioni",
+                ];
+                const tourStops = routePoints.map(([lon, lat], index) => ({
+                    lat,
+                    lon,
+                    label: routeLabels[index],
+                }));
+                let activeTourStop = 0;
+
+                function showTourStop(index) {
+                    activeTourStop = Math.max(
+                        0,
+                        Math.min(index, tourStops.length - 1),
+                    );
+                    const stop = tourStops[activeTourStop];
+
+                    if (tourDescription) {
+                        tourDescription.textContent =
+                            `${stop.label}. Apri il panorama stradale disponibile in questa posizione; la copertura Street View può variare.`;
+                    }
+                    if (tourCounter) {
+                        tourCounter.textContent =
+                            `Tappa ${activeTourStop + 1} di ${tourStops.length}`;
+                    }
+                    if (tourPrevious) {
+                        tourPrevious.disabled = activeTourStop === 0;
+                    }
+                    if (tourNext) {
+                        tourNext.disabled =
+                            activeTourStop === tourStops.length - 1;
+                    }
+                    if (tourPanorama) {
+                        tourPanorama.src =
+                            `https://maps.google.com/maps?layer=c&cbll=${stop.lat},${stop.lon}&cbp=12,0,,0,0&output=svembed`;
+                    }
+                    if (tourStreetView) {
+                        tourStreetView.href =
+                            `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${stop.lat},${stop.lon}`;
+                    }
+                }
+
+                tourPrevious?.addEventListener("click", () =>
+                    showTourStop(activeTourStop - 1),
+                );
+                tourNext?.addEventListener("click", () =>
+                    showTourStop(activeTourStop + 1),
+                );
+                showTourStop(activeTourStop);
+
+                if (!window.L) {
+                    statusElement.textContent =
+                        "La mappa interattiva non è disponibile. La visita guidata resta accessibile qui sopra.";
+                    console.error("Leaflet non è stato caricato.");
+                    return;
+                }
+
+                const coordinates = routePoints
+                    .map((point) => point.join(","))
+                    .join(";");
+                const routeUrl =
+                    "https://routing.openstreetmap.de/routed-foot/route/v1/driving/" +
+                    coordinates +
+                    "?overview=full&geometries=geojson&steps=false";
+                const map = window.L.map(mapElement, {
+                    scrollWheelZoom: false,
+                });
+
+                window.L.tileLayer(
+                    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                    {
+                        maxZoom: 19,
+                        attribution:
+                            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+                    },
+                ).addTo(map);
+
+                fetch(routeUrl)
+                    .then((response) => {
+                        if (!response.ok) {
+                            throw new Error(
+                                `Il servizio cartografico ha risposto con stato ${response.status}.`,
+                            );
+                        }
+                        return response.json();
+                    })
+                    .then((data) => {
+                        const route = data.routes && data.routes[0];
+                        if (
+                            data.code !== "Ok" ||
+                            !route ||
+                            !route.geometry ||
+                            !Array.isArray(route.geometry.coordinates)
+                        ) {
+                            throw new Error(
+                                "Il servizio cartografico non ha restituito la traccia.",
+                            );
+                        }
+
+                        const routeLine = window.L.polyline(
+                            route.geometry.coordinates.map(([lon, lat]) => [
+                                lat,
+                                lon,
+                            ]),
+                            {
+                                color: "#c45b3e",
+                                weight: 6,
+                                opacity: 0.9,
+                                lineCap: "round",
+                                lineJoin: "round",
+                            },
+                        ).addTo(map);
+
+                        data.waypoints.forEach((waypoint, index) => {
+                            const [lon, lat] = waypoint.location;
+                            const isStart = index === 0;
+                            const isFinish =
+                                index === routeLabels.length - 1;
+                            const markerClass = isStart
+                                ? "percorso-mappa-marker percorso-mappa-marker-inizio"
+                                : isFinish
+                                  ? "percorso-mappa-marker percorso-mappa-marker-arrivo"
+                                  : "percorso-mappa-marker";
+                            const icon = window.L.divIcon({
+                                className: markerClass,
+                                html: String(index + 1),
+                                iconSize: [32, 32],
+                                iconAnchor: isFinish ? [-16, 16] : [16, 16],
+                            });
+
+                            const marker = window.L.marker([lat, lon], {
+                                icon,
+                            })
+                                .bindPopup(routeLabels[index])
+                                .addTo(map);
+                            marker.on("click", () => showTourStop(index));
+                        });
+
+                        map.fitBounds(routeLine.getBounds(), {
+                            padding: [24, 24],
+                        });
+                        statusElement.textContent =
+                            "Mappa pronta: seleziona un punto numerato per leggere la tappa.";
+                    })
+                    .catch((error) => {
+                        statusElement.textContent =
+                            "Non è stato possibile caricare la traccia interattiva. Consulta la mappa ufficiale qui sopra oppure riprova più tardi.";
+                        console.error(
+                            "Errore nel caricamento del percorso OpenStreetMap:",
+                            error,
+                        );
+                    });
+            })();
+        </script>
+    </body>
+</html>
