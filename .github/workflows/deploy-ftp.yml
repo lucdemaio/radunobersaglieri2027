@@ -8,7 +8,7 @@ on:
 
 jobs:
   web-deploy:
-    name: Carica file aggiornati su FTP
+    name: Carica index.html su FTP
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -16,27 +16,119 @@ jobs:
       - name: Scarica ultimo codice
         uses: actions/checkout@v4
 
-      - name: Sincronizza file su server FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ftp.radunobersaglieri2027.com
-          username: radunobersaglieri2027.com
-          password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: ${{ secrets.FTP_SERVER_DIR }}
-          exclude: |
-            **/.git*/**
-            **/.github/**
-            **/.claude/**
-            **/.continue/**
-            **/.kilo/**
-            **/.vscode/**
-            **/.venv*/**
-            **/node_modules/**
-            **/__pycache__/**
-            **/docx_temp/**
-            **/*.py
-            **/*.docx
-            **/*.xls
-            **/*.xlsx
-            **/*.apk
-            **/test-*.html
+      - name: Carica solo index.html
+        env:
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
+        run: |
+          python3 - << 'PY'
+          import os
+          import sys
+          from ftplib import FTP, FTP_TLS, error_perm
+
+          host = "ftp.radunobersaglieri2027.com"
+          user = "radunobersaglieri2027.com"
+          password = os.environ.get("FTP_PASSWORD", "")
+          server_dir = (os.environ.get("FTP_SERVER_DIR") or "").strip()
+
+          def names_of(ftp):
+              try:
+                  return ftp.nlst()
+              except Exception as exc:
+                  print("listing failed:", type(exc).__name__, str(exc)[:180])
+                  return []
+
+          def short(names):
+              cleaned = []
+              for name in names:
+                  base = name.rstrip("/").split("/")[-1]
+                  if base not in (".", ".."):
+                      cleaned.append(base)
+              return cleaned
+
+          def connect(passive, tls=False):
+              ftp = FTP_TLS() if tls else FTP()
+              ftp.connect(host, 21, timeout=30)
+              ftp.login(user, password)
+              if tls:
+                  ftp.prot_p()
+              ftp.set_pasv(passive)
+              return ftp
+
+          def has_index(names):
+              return "index.html" in short(names)
+
+          modes = [
+              ("passive", True, False),
+              ("active", False, False),
+              ("ftps-passive", True, True),
+          ]
+
+          last_error = None
+          for label, passive, tls in modes:
+              ftp = None
+              try:
+                  print("=== attempt", label, "===")
+                  ftp = connect(passive, tls)
+                  print("login ok, pwd:", ftp.pwd())
+                  if server_dir:
+                      print("server-dir secret is set, length", len(server_dir))
+                      ftp.cwd(server_dir)
+                      print("cwd after server-dir:", ftp.pwd())
+                  else:
+                      print("server-dir secret is empty")
+                  listed = names_of(ftp)
+                  root_names = short(listed)
+                  print("entries here:", len(root_names))
+                  print("names:", ", ".join(root_names[:80]))
+                  target_ok = has_index(root_names)
+                  if not target_ok:
+                      try:
+                          probe = []
+                          ftp.retrbinary("RETR index.html", probe.append)
+                          if probe:
+                              print("index.html readable even if listing did not show it")
+                              target_ok = True
+                      except Exception as exc:
+                          print("index.html not readable here:", type(exc).__name__, str(exc)[:160])
+                  if not target_ok:
+                      for candidate in ("www", "httpdocs", "public_html", "htdocs", "web", "html", "radunobersaglieri2027.com"):
+                          if candidate in root_names:
+                              try:
+                                  ftp.cwd(candidate)
+                                  sub = short(names_of(ftp))
+                                  print("checked", candidate, "entries", len(sub), "index" if has_index(sub) else "no-index")
+                                  if has_index(sub):
+                                      target_ok = True
+                                      break
+                                  ftp.cwd("..")
+                              except Exception as exc:
+                                  print("cannot enter", candidate, type(exc).__name__)
+                  if not target_ok:
+                      print("index.html not found in the FTP directory reached by this login")
+                      ftp.quit()
+                      continue
+                  print("uploading index.html to", ftp.pwd())
+                  with open("index.html", "rb") as handle:
+                      ftp.storbinary("STOR index.html", handle)
+                  print("upload finished")
+                  downloaded = []
+                  ftp.retrbinary("RETR index.html", downloaded.append)
+                  data = b"".join(downloaded)
+                  print("downloaded bytes:", len(data))
+                  print("greetings count:", data.decode("utf-8", "replace").count("auguri-natale-title"))
+                  ftp.quit()
+                  if b"auguri-natale-title" not in data:
+                      sys.exit(3)
+                  sys.exit(0)
+              except Exception as exc:
+                  last_error = exc
+                  print("attempt failed:", label, type(exc).__name__, str(exc)[:240])
+                  try:
+                      if ftp is not None:
+                          ftp.close()
+                  except Exception:
+                      pass
+          print("all attempts failed:", type(last_error).__name__ if last_error else "none")
+          sys.exit(1)
+          PY
