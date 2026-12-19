@@ -1,0 +1,42 @@
+name: Pubblica sito via FTP
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  web-deploy:
+    name: Carica file aggiornati su FTP
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Scarica ultimo codice
+        uses: actions/checkout@v4
+
+      - name: Sincronizza file su server FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ftp.radunobersaglieri2027.com
+          username: radunobersaglieri2027.com
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          exclude: |
+            **/.git*/**
+            **/.github/**
+            **/.claude/**
+            **/.continue/**
+            **/.kilo/**
+            **/.vscode/**
+            **/.venv*/**
+            **/node_modules/**
+            **/__pycache__/**
+            **/docx_temp/**
+            **/*.py
+            **/*.docx
+            **/*.xls
+            **/*.xlsx
+            **/*.apk
+            **/test-*.html
