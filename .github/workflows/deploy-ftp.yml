@@ -47,8 +47,11 @@ jobs:
               return cleaned
 
           def connect(passive, tls=False):
+              import socket
+              ipv4 = socket.getaddrinfo(host, 21, socket.AF_INET, socket.SOCK_STREAM)[0][4][0]
+              print("connecting via ipv4", ipv4)
               ftp = FTP_TLS() if tls else FTP()
-              ftp.connect(host, 21, timeout=30)
+              ftp.connect(ipv4, 21, timeout=30)
               ftp.login(user, password)
               if tls:
                   ftp.prot_p()
